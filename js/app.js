@@ -100,6 +100,7 @@ async function loadChapter(chapter, index, version) {
         </div>
     `;
 
+    section.hidden = false;
     section.innerHTML = header + "<p>불러오는 중...</p>";
 
     try {
@@ -118,6 +119,7 @@ async function loadChapter(chapter, index, version) {
         const articles = original && Array.from(original.querySelectorAll(".guide-article"));
         if (!articles || !articles.length) throw new Error("본문 없음");
         section.innerHTML = header + articles.map(a => a.outerHTML).join("") + pagination;
+        section.hidden = false;
 
     } catch (error) {
         if (version !== renderVersion) return;
@@ -143,12 +145,8 @@ async function renderPage() {
 
     const selected = index >= 0;
 
-    document.querySelectorAll(".guide-chapter")
-        .forEach(section => {
-            section.hidden = true;
-        });
-
     homeView.hidden = selected;
+    chapterView.hidden = !selected;
 
     closeMenu();
     if (selected) {
@@ -200,7 +198,7 @@ function navigateTo(target) {
     const current = location.hash || "#home";
 
     if (current === target) {
-        closeMenu();
+        renderPage();
         return;
     }
 
