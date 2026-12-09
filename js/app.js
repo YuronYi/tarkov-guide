@@ -73,6 +73,21 @@ function closeMenu() {
     menuToggle.setAttribute("aria-expanded", "false");
 }
 
+function getContent() {
+        if (!contentPromise) {
+            contentPromise = fetch("content/chapters.html", {cache: "no-cache"})
+                .then(response => {
+                    if (!response.ok) throw new Error("콘텐츠 불러오기 실패");
+                    return response.text();
+                })
+                .then(html => new DOMParser().parseFromString(html, "text/html"))
+                .catch(error => { contentPromise = null; throw error; });
+        }
+        return contentPromise;
+}
+
+let searchJump = null;
+
 async function loadChapter(chapter, index, version) {
     const section = chapterView;
 
@@ -104,16 +119,7 @@ async function loadChapter(chapter, index, version) {
     section.innerHTML = header + "<p>불러오는 중...</p>";
 
     try {
-        if (!contentPromise) {
-            contentPromise = fetch("content/chapters.html", {cache: "no-cache"})
-                .then(response => {
-                    if (!response.ok) throw new Error("콘텐츠 불러오기 실패");
-                    return response.text();
-                })
-                .then(html => new DOMParser().parseFromString(html, "text/html"))
-                .catch(error => { contentPromise = null; throw error; });
-        }
-        const source = await contentPromise;
+        const source = await getContent();
         if (version !== renderVersion) return;
         const original = source.getElementById(chapter.id);
         const articles = original && Array.from(original.querySelectorAll(".guide-article"));
@@ -185,6 +191,18 @@ async function renderPage() {
     requestAnimationFrame(() => {
         if (version !== renderVersion) return;
 
+        const jump = searchJump;
+        searchJump = null;
+        if (jump && jump.hash === hash && selected) {
+            const article = chapterView.querySelectorAll(".guide-article")[jump.article];
+            const block = article && article.querySelectorAll("h2,h3,h4,p,li,tr")[jump.block];
+            const destination = block || article;
+            if (destination) {
+                destination.scrollIntoView({block:"start"});
+                destination.classList.add("search-highlight");
+                return;
+            }
+        }
         if (activeHash === "#chapters") {
             document.getElementById("chapters")
                 .scrollIntoView({ block: "start" });
@@ -336,3 +354,81 @@ function initialize() {
 }
 
 initialize();
+
+const searchToggle = document.getElementById("search-toggle");
+const searchDialog = document.createElement("dialog");
+searchDialog.className = "guide-search";
+searchDialog.setAttribute("aria-labelledby","search-heading");
+searchDialog.innerHTML = '<div class="search-head"><h2 id="search-heading">가이드 검색</h2><button type="button" class="icon-button" aria-label="검색 닫기">×</button></div><input type="search" aria-label="검색어" placeholder="검색어를 입력하세요" autocomplete="off"><p class="search-status" role="status"></p><div class="search-results"></div>';
+document.body.append(searchDialog);
+const searchInput = searchDialog.querySelector("input");
+const searchStatus = searchDialog.querySelector(".search-status");
+const searchResults = searchDialog.querySelector(".search-results");
+let searchVersion = 0;
+const clean = value => value.replace(/\s+/g," ").trim();
+const normalize = value => clean(value).normalize("NFKC").toLowerCase();
+async function runSearch() {
+    const version = ++searchVersion;
+    const query = normalize(searchInput.value);
+    searchResults.replaceChildren();
+    if (!query) { searchStatus.textContent = "챕터 제목 또는 본문을 검색하세요."; return; }
+    searchStatus.textContent = "검색 중...";
+    try {
+        const source = await getContent();
+        if (version !== searchVersion || !searchDialog.open) return;
+        const words = query.split(" ");
+        const matches = [];
+        chapterData.forEach((chapter, index) => {
+            const label = String(index+1).padStart(2,"0") + ". " + chapter.title;
+            const add = (title, body, article, block) => {
+                const hay = normalize(title+" "+body);
+                if (words.every(word => hay.includes(word))) matches.push({label,title,body,hash:"#"+chapter.id,article,block});
+            };
+            add(chapter.title,chapter.description,-1,-1);
+            const section = source.getElementById(chapter.id);
+            if (!section) return;
+            section.querySelectorAll(".guide-article").forEach((article, ai) => {
+                const heading = clean(article.querySelector("h2,h3,h4")?.textContent || chapter.title);
+                article.querySelectorAll("h2,h3,h4,p,li,tr").forEach((block,bi) => {
+                    const body = clean(block.textContent);
+                    if (body && words.every(word => normalize(body).includes(word))) add(heading,body,ai,bi);
+                });
+            });
+        });
+        searchStatus.textContent = matches.length ? "검색 결과 "+matches.length+"개" : "검색 결과가 없습니다.";
+        for (const match of matches) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "search-result";
+            const label = document.createElement("small");
+            label.textContent = match.label;
+            const title = document.createElement("strong");
+            title.textContent = match.title;
+            const body = document.createElement("span");
+            const pos = normalize(match.body).indexOf(words[0]);
+            const offset = Math.max(0,pos-45);
+            body.textContent = (offset ? "…" : "")+match.body.slice(offset,offset+150)+(match.body.length>offset+150?"…":"");
+            button.append(label,title,body);
+            button.addEventListener("click", () => {
+                searchDialog.close();
+                searchJump = match;
+                navigateTo(match.hash);
+            });
+            searchResults.append(button);
+        }
+    } catch (error) {
+        if (version === searchVersion) searchStatus.textContent = "본문을 불러오지 못했습니다. 검색어를 다시 입력하세요.";
+    }
+}
+searchToggle.disabled = false;
+searchToggle.addEventListener("click", () => {
+    closeMenu();
+    searchDialog.showModal();
+    searchInput.focus();
+    runSearch();
+});
+searchDialog.querySelector("button").addEventListener("click",()=>searchDialog.close());
+searchDialog.addEventListener("click",event=>{if(event.target===searchDialog)searchDialog.close();});
+searchDialog.addEventListener("close",()=>{++searchVersion;});
+searchInput.addEventListener("input",runSearch);
+window.addEventListener("popstate",()=>{if(searchDialog.open)searchDialog.close();});
