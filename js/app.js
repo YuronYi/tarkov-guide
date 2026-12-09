@@ -22,6 +22,8 @@ const menuToggle = document.getElementById("menu-toggle");
 const menuClose = document.getElementById("menu-close");
 
 let renderVersion = 0;
+const chapterView = document.getElementById("chapter-view");
+let contentPromise;
 
 function isChapter(hash) {
     return chapterData.some(
@@ -72,11 +74,7 @@ function closeMenu() {
 }
 
 async function loadChapter(chapter, index, version) {
-    const section = document.getElementById(chapter.id);
-
-    if (!section || section.dataset.loaded === "true") {
-        return;
-    }
+    const section = chapterView;
 
     const number = String(index + 1).padStart(2, "0");
 
@@ -102,31 +100,24 @@ async function loadChapter(chapter, index, version) {
         </div>
     `;
 
-    // 기존 HTML에 본문이 있으면 그대로 사용
-    if (section.querySelector(".guide-article")) {
-        section.insertAdjacentHTML("afterbegin", header);
-        section.insertAdjacentHTML("beforeend", pagination);
-        section.dataset.loaded = "true";
-        return;
-    }
-
     section.innerHTML = header + "<p>불러오는 중...</p>";
 
     try {
-        const response = await fetch(
-            `content/${chapter.id}.html`
-        );
-
-        if (!response.ok) {
-            throw new Error("콘텐츠 불러오기 실패");
+        if (!contentPromise) {
+            contentPromise = fetch("content/chapters.html", {cache: "no-cache"})
+                .then(response => {
+                    if (!response.ok) throw new Error("콘텐츠 불러오기 실패");
+                    return response.text();
+                })
+                .then(html => new DOMParser().parseFromString(html, "text/html"))
+                .catch(error => { contentPromise = null; throw error; });
         }
-
-        const content = await response.text();
-
+        const source = await contentPromise;
         if (version !== renderVersion) return;
-
-        section.innerHTML = header + content + pagination;
-        section.dataset.loaded = "true";
+        const original = source.getElementById(chapter.id);
+        const articles = original && Array.from(original.querySelectorAll(".guide-article"));
+        if (!articles || !articles.length) throw new Error("본문 없음");
+        section.innerHTML = header + articles.map(a => a.outerHTML).join("") + pagination;
 
     } catch (error) {
         if (version !== renderVersion) return;
@@ -159,9 +150,10 @@ async function renderPage() {
 
     homeView.hidden = selected;
 
+    closeMenu();
     if (selected) {
         const chapter = chapterData[index];
-        const section = document.getElementById(chapter.id);
+        const section = chapterView;
 
         section.hidden = false;
 
@@ -216,20 +208,20 @@ function navigateTo(target) {
         if (isChapter(current)) {
             // 챕터 이동 기록은 누적하지 않음
             history.replaceState(
-                { guide: true },
+                { guideV3: true },
                 "",
                 target
             );
         } else {
             // 뒤로 가기 시 홈으로 이동
             history.replaceState(
-                { guide: true },
+                { guideV3: true },
                 "",
                 "#home"
             );
 
             history.pushState(
-                { guide: true },
+                { guideV3: true },
                 "",
                 target
             );
@@ -237,12 +229,10 @@ function navigateTo(target) {
 
     } else if (isChapter(current)) {
         // 홈으로 복귀할 때 챕터 기록 제거
-        history.back();
-
         if (target === "#chapters") {
             window.addEventListener("popstate", () => {
                 history.replaceState(
-                    { guide: true },
+                    { guideV3: true },
                     "",
                     "#chapters"
                 );
@@ -250,12 +240,13 @@ function navigateTo(target) {
             }, { once: true });
         }
 
+        history.back();
         return;
 
     } else {
         // 홈과 목차 사이의 이동도 기록하지 않음
         history.replaceState(
-            { guide: true },
+            { guideV3: true },
             "",
             target
         );
@@ -313,7 +304,7 @@ document.addEventListener("keydown", event => {
 });
 
 window.addEventListener("popstate", renderPage);
-window.addEventListener("hashchange", renderPage);
+
 
 history.scrollRestoration = "manual";
 
@@ -322,21 +313,21 @@ function initialize() {
 
     // 외부에서 챕터로 직접 접속한 경우에도
     // 뒤로 가기 한 번으로 홈에 복귀하도록 구성
-    if (isChapter(initialHash) && !history.state?.guide) {
+    if (isChapter(initialHash) && !history.state?.guideV3) {
         history.replaceState(
-            { guide: true },
+            { guideV3: true },
             "",
             "#home"
         );
 
         history.pushState(
-            { guide: true },
+            { guideV3: true },
             "",
             initialHash
         );
     } else {
         history.replaceState(
-            { guide: true },
+            { guideV3: true },
             "",
             initialHash
         );
