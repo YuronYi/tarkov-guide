@@ -516,3 +516,17 @@ img {
         margin-bottom: 20px;
     }
 }
+
+/* Guide search */
+.guide-search { width:min(620px,calc(100% - 24px)); max-height:85dvh; padding:20px; border:1px solid var(--border); border-radius:8px; background:var(--panel); color:var(--text); overflow:auto; }
+.guide-search::backdrop { background:rgba(0,0,0,.75); }
+.search-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.search-head h2 { margin:0; color:var(--accent); font-size:20px; }
+.guide-search input { width:100%; padding:12px; margin-top:12px; border:1px solid var(--border); border-radius:4px; background:var(--bg); color:var(--text); font:inherit; font-size:16px; }
+.search-status { color:var(--muted); font-size:13px; }
+.search-result { display:flex; flex-direction:column; align-items:flex-start; gap:4px; width:100%; text-align:left; padding:12px; margin:8px 0; border:1px solid var(--border); border-radius:5px; background:var(--bg); color:var(--text); }
+.search-result:hover,.search-result:focus-visible { border-color:var(--accent); }
+.search-result small { color:var(--muted); }
+.search-result strong { color:var(--accent); }
+.search-result span { font-size:13px; overflow-wrap:anywhere; }
+.search-highlight { outline:2px solid var(--accent); outline-offset:3px; scroll-margin-top:12px; }
