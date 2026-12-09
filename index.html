@@ -45,6 +45,13 @@
             <nav id="navigation">
                 <a class="nav-link active" href="./">홈</a>
                 <a class="nav-link" href="#chapters">가이드 목차</a>
+                <a class="nav-link" href="#chapter-01">01. 게임 기본 개념</a>
+                <a class="nav-link" href="#chapter-02">02. 캐릭터와 아이템</a>
+                <a class="nav-link" href="#chapter-03">03. 키 설정 및 기본 조작</a>
+                <a class="nav-link" href="#chapter-04">04. 미션과 상인</a>
+                <a class="nav-link" href="#chapter-05">05. 레이드 준비</a>
+                <a class="nav-link" href="#chapter-06">06. 레이드 진행</a>
+                <a class="nav-link" href="#chapter-07">07. 은신처</a>
             </nav>
         </aside>
 
@@ -68,23 +75,231 @@
             <section id="chapters" class="chapters">
                 <h2>가이드 목차</h2>
 
-                <div class="chapter-card">
+                <a class="chapter-card" href="#chapter-01">
                     <span class="chapter-number">01</span>
                     <div class="chapter-info">
                         <h3>게임 기본 개념</h3>
-                        <p>타르코프의 첫걸음</p>
+                        <p>레이드 · PMC · SCAV</p>
                     </div>
                     <span class="chapter-arrow">›</span>
-                </div>
+                </a>
 
-                <div class="chapter-card">
+                <a class="chapter-card" href="#chapter-02">
                     <span class="chapter-number">02</span>
                     <div class="chapter-info">
-                        <h3>준비 중</h3>
-                        <p>콘텐츠 제작 예정</p>
+                        <h3>캐릭터와 아이템</h3>
+                        <p>창고 · 장비 슬롯 · 아이템 정보</p>
                     </div>
                     <span class="chapter-arrow">›</span>
-                </div>
+                </a>
+
+                <a class="chapter-card" href="#chapter-03">
+                    <span class="chapter-number">03</span>
+                    <div class="chapter-info">
+                        <h3>키 설정 및 기본 조작</h3>
+                        <p>키 설정 · 추천 설정 · 기본 조작</p>
+                    </div>
+                    <span class="chapter-arrow">›</span>
+                </a>
+
+                <a class="chapter-card" href="#chapter-04">
+                    <span class="chapter-number">04</span>
+                    <div class="chapter-info">
+                        <h3>미션과 상인</h3>
+                        <p>미션 · 상인 · 플리마켓</p>
+                    </div>
+                    <span class="chapter-arrow">›</span>
+                </a>
+
+                <a class="chapter-card" href="#chapter-05">
+                    <span class="chapter-number">05</span>
+                    <div class="chapter-info">
+                        <h3>레이드 준비</h3>
+                        <p>장비 구성 · 보험 · 레이드 입장</p>
+                    </div>
+                    <span class="chapter-arrow">›</span>
+                </a>
+
+                <a class="chapter-card" href="#chapter-06">
+                    <span class="chapter-number">06</span>
+                    <div class="chapter-info">
+                        <h3>레이드 진행</h3>
+                        <p>맵 · 파밍 · 체력 · 탈출</p>
+                    </div>
+                    <span class="chapter-arrow">›</span>
+                </a>
+
+                <a class="chapter-card" href="#chapter-07">
+                    <span class="chapter-number">07</span>
+                    <div class="chapter-info">
+                        <h3>은신처</h3>
+                        <p>시설 · 업그레이드 · 제작</p>
+                    </div>
+                    <span class="chapter-arrow">›</span>
+                </a>
+
+            </section>
+
+            <!-- 01. 게임 기본 개념 -->
+
+            <section id="chapter-01" class="guide-chapter">
+
+                <div class="eyebrow">CHAPTER 01</div>
+                <h2>게임 기본 개념</h2>
+
+                <article id="raid" class="guide-article">
+
+                    <h3>레이드 (Raid)</h3>
+
+                    <p>
+                        하나 또는 여러 개의 맵에 입장하여
+                        플레이하는 일련의 게임 과정입니다.
+                    </p>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>종료 방식</th>
+                                    <th>조건</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>탈출</td>
+                                    <td>탈출 조건 충족</td>
+                                </tr>
+                                <tr>
+                                    <td>사망</td>
+                                    <td>캐릭터 사망</td>
+                                </tr>
+                                <tr>
+                                    <td>실종 (MIA)</td>
+                                    <td>제한 시간 내 탈출 실패</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>
+                        사망하거나 실종되면 일부 아이템을
+                        제외한 소지품을 잃습니다.
+                    </p>
+
+                </article>
+
+                <article id="pmc-scav" class="guide-article">
+
+                    <h3>PMC와 SCAV</h3>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>구분</th>
+                                    <th>PMC</th>
+                                    <th>SCAV</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>장비</td>
+                                    <td>직접 준비</td>
+                                    <td>무작위 지급</td>
+                                </tr>
+                                <tr>
+                                    <td>미션</td>
+                                    <td>일반 미션</td>
+                                    <td>SCAV 전용 미션</td>
+                                </tr>
+                                <tr>
+                                    <td>성장</td>
+                                    <td>PMC 스킬</td>
+                                    <td>SCAV 스킬</td>
+                                </tr>
+                                <tr>
+                                    <td>재입장 대기시간</td>
+                                    <td>없음</td>
+                                    <td>있음</td>
+                                </tr>
+                                <tr>
+                                    <td>장비 손실 부담</td>
+                                    <td>있음</td>
+                                    <td>낮음</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>
+                        SCAV로 탈출하면 획득한 아이템과
+                        지급받은 장비를 창고로 옮길 수 있습니다.
+                        일반 미션에 필요한 제출용 아이템도
+                        수집할 수 있습니다.
+                    </p>
+
+                    <h4>스캐브 카르마</h4>
+
+                    <p>
+                        SCAV 플레이에 영향을 주는 펜스의 평판입니다.
+                    </p>
+
+                    <ul>
+                        <li>지급 장비</li>
+                        <li>재입장 대기시간</li>
+                        <li>AI SCAV와의 관계</li>
+                    </ul>
+
+                </article>
+
+            </section>
+
+            <!-- 02. 캐릭터와 아이템 -->
+
+            <section id="chapter-02" class="guide-chapter">
+                <div class="eyebrow">CHAPTER 02</div>
+                <h2>캐릭터와 아이템</h2>
+                <p>준비 중</p>
+            </section>
+
+            <!-- 03. 키 설정 및 기본 조작 -->
+
+            <section id="chapter-03" class="guide-chapter">
+                <div class="eyebrow">CHAPTER 03</div>
+                <h2>키 설정 및 기본 조작</h2>
+                <p>준비 중</p>
+            </section>
+
+            <!-- 04. 미션과 상인 -->
+
+            <section id="chapter-04" class="guide-chapter">
+                <div class="eyebrow">CHAPTER 04</div>
+                <h2>미션과 상인</h2>
+                <p>준비 중</p>
+            </section>
+
+            <!-- 05. 레이드 준비 -->
+
+            <section id="chapter-05" class="guide-chapter">
+                <div class="eyebrow">CHAPTER 05</div>
+                <h2>레이드 준비</h2>
+                <p>준비 중</p>
+            </section>
+
+            <!-- 06. 레이드 진행 -->
+
+            <section id="chapter-06" class="guide-chapter">
+                <div class="eyebrow">CHAPTER 06</div>
+                <h2>레이드 진행</h2>
+                <p>준비 중</p>
+            </section>
+
+            <!-- 07. 은신처 -->
+
+            <section id="chapter-07" class="guide-chapter">
+                <div class="eyebrow">CHAPTER 07</div>
+                <h2>은신처</h2>
+                <p>준비 중</p>
             </section>
 
             <footer>
