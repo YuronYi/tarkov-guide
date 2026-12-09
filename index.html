@@ -4,49 +4,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#141614">
     <title>타르코프 입문 가이드북</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <header>
-        <h1>타르코프 입문 가이드북</h1>
-        <small>ESCAPE FROM TARKOV · KOREAN GUIDE</small>
+    <header class="topbar">
+        <button id="menu-toggle" class="icon-button"
+                aria-label="목차 열기"
+                aria-controls="sidebar"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <div class="brand">
+            <a href="./">타르코프 입문 가이드북</a>
+        </div>
+
+        <button id="search-toggle" class="icon-button"
+                aria-label="검색" disabled>
+            <svg width="22" height="22" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="10" cy="10" r="6"></circle>
+                <path d="M15 15L21 21"></path>
+            </svg>
+        </button>
     </header>
+
+    <div id="overlay" class="overlay"></div>
 
     <div class="layout">
 
-        <aside class="sidebar">
-            <input type="search" placeholder="가이드 검색" aria-label="가이드 검색" disabled>
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h2>목차</h2>
+                <button id="menu-close" aria-label="목차 닫기">×</button>
+            </div>
 
-            <h3>목차</h3>
-            <nav>
-                <p><a href="#home">홈</a></p>
-                <p>01. 게임 기본 개념</p>
-                <p>02. 준비 중</p>
+            <nav id="navigation">
+                <a class="nav-link active" href="./">홈</a>
+                <a class="nav-link" href="#chapters">가이드 목차</a>
             </nav>
         </aside>
 
         <main id="home">
-            <h1>타르코프에 오신 것을 환영합니다.</h1>
 
-            <p>
-                타르코프를 처음 시작하는 플레이어를 위한
-                무료 한국어 입문 가이드북입니다.
-            </p>
+            <section class="hero">
+                <div class="eyebrow">ESCAPE FROM TARKOV</div>
 
-            <hr>
+                <h1>타르코프<br>입문 가이드</h1>
 
-            <h2>가이드북 소개</h2>
-            <p>
-                게임의 기본 개념부터 입문에 필요한 지식까지,
-                처음 시작하는 플레이어의 눈높이에 맞춰 설명합니다.
-            </p>
+                <p>
+                    처음 시작하는 플레이어를 위한
+                    무료 한국어 가이드북.
+                </p>
 
-            <h2>제작 현황</h2>
-            <p>현재 가이드북을 제작하고 있습니다.</p>
+                <a class="primary-button" href="#chapters">
+                    가이드 시작하기 →
+                </a>
+            </section>
+
+            <section id="chapters" class="chapters">
+                <h2>가이드 목차</h2>
+
+                <div class="chapter-card">
+                    <span class="chapter-number">01</span>
+                    <div class="chapter-info">
+                        <h3>게임 기본 개념</h3>
+                        <p>타르코프의 첫걸음</p>
+                    </div>
+                    <span class="chapter-arrow">›</span>
+                </div>
+
+                <div class="chapter-card">
+                    <span class="chapter-number">02</span>
+                    <div class="chapter-info">
+                        <h3>준비 중</h3>
+                        <p>콘텐츠 제작 예정</p>
+                    </div>
+                    <span class="chapter-arrow">›</span>
+                </div>
+            </section>
+
+            <footer>
+                <p>YURONYI · TARKOV GUIDE</p>
+                <small>비공식 한국어 입문 가이드북</small>
+            </footer>
+
         </main>
-
     </div>
 
 </body>
