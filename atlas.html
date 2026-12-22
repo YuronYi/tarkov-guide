@@ -56,7 +56,7 @@ strong{color:#ffad66}
 #exitresult:empty{display:none}
 @media(max-width:600px){#exitbar label{margin-left:auto}#exitkey{gap:3px 8px;font-size:12px}#view{height:56svh}}
 </style>
-<link rel="stylesheet" href="road/view.css">
+<link rel="stylesheet" href="road/view.css?v=2">
 <main>
 <nav><a href="maps.html">← 지도 및 정보</a><a href="atlas-land5.svg" target="_blank" rel="noopener">원본 열기 ↗</a></nav>
 <h1>전 지역 통합 지도</h1>
@@ -92,16 +92,16 @@ strong{color:#ffad66}
 <p>원도 및 라이선스는 지도 하단에 표시했습니다. <a href="https://github.com/the-hideout/tarkov-dev-svg-maps">지형 도면</a> · <a href="https://eftlibrary.com/">EFT Library</a> · <a href="https://steamdb.info/patchnotes/25187105/">등대 변경 사항</a></p>
 <dialog id="roadDialog" aria-label="세관 로드뷰">
 <header><div style="flex:1"><small id="roadIndex"></small><br><strong id="roadName"></strong></div><button id="roadClose">지도 복귀 ×</button></header>
-<div id="roadScene"><canvas aria-label="좌우로 드래그하거나 방향키로 둘러보기" tabindex="0"></canvas><output></output><div id="roadGuide"></div></div>
+<div id="roadScene"><canvas aria-label="좌우로 드래그하거나 방향키로 둘러보기" tabindex="0"></canvas><div class="tour" id="roadWays"></div><output></output><div id="roadGuide"></div></div>
 <footer>
 <button class="intro go" id="roadOpen">360° 로드뷰 보기 →</button>
-<button class="tour" id="roadPrev">← 이전</button>
+
 <select class="tour" id="roadList" aria-label="로드뷰 지점 선택"></select>
 <button class="tour" id="roadFront">정면</button>
-<button class="tour go" id="roadNext">다음 →</button>
+
 </footer>
 <div id="roadTrack" class="tour"><img width="1824" height="600" alt="세관 촬영 지점" loading="lazy" src="road/map.webp"></div>
-<p>집하장 → 트레일러 파크 방면 · 촬영 순서대로 이동합니다. 지도 위치와 진행 방향은 추정치이며 선은 지점 간 연결을 나타냅니다.</p>
+<p>풍경 속 화살표를 누르면 이동하고, 화면 양옆의 화살표를 누르면 그쪽을 바라봅니다. 부채꼴은 현재 시야예요. 위치와 방향은 영상 기반 추정치입니다.</p>
 </dialog>
 </main>
 <script src="atlas-exits.js?v=1"></script>
@@ -311,5 +311,5 @@ window.addEventListener('resize',()=>{
 })
 focusArea()
 </script>
-<script src="road/view.js"></script>
+<script src="road/view.js?v=2"></script>
 </html>

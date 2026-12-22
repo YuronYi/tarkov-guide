@@ -31,6 +31,69 @@ const stops=[
 const $=id=>document.getElementById('road'+id),dialog=$('Dialog'),canvas=dialog.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false}),start=$('Start'),layer=$('Pins'),track=$('Track'),list=$('List')
 const pad=n=>String(n).padStart(2,'0'),url=i=>'road/'+pad(i)+'.webp'
 let active=false,index=-1,yaw=0,photo,drag,raf=0,version=0
+// Local panorama bearings at each end of the recorded paths, in degrees clockwise.
+// A bend may have different entry and exit headings.
+const paths=[
+ [0,1,-17,168],[1,2,1,245],[2,3,-13,162],[3,4,-3,177],
+ [4,5,1,179],[5,6,-22,170],[6,7,-42,174],[7,8,3,134],
+ [8,9,-52,167],[9,10,-11,169],[10,11,-7,178],[11,12,7,167],
+ [12,13,-4,152],[13,14,5,180],[14,15,-31,169],[15,16,-19,187],
+ [16,17,-24,179],[17,18,14,174],[18,19,9,171],[19,20,24,211],
+ [20,21,-47,171],[21,22,-31,170],[22,23,46,185],[23,24,3,181],[24,25,0,178]
+]
+const rad=Math.PI/180
+const delta=a=>((a+180)%360+360)%360-180
+const links=stops.map(()=>[])
+for(const [a,b,out,back] of paths){
+ links[a].push({to:b,at:out})
+ links[b].push({to:a,at:back})
+}
+const origin=links.map((edges,i)=>{
+ const e=edges.find(e=>e.to>i)||edges[0]
+ const [x,y]=stops[i],[u,v]=stops[e.to]
+ stops[i][2]=e.at
+ return Math.atan2(v-y,u-x)/rad-e.at
+})
+const fan=document.createElementNS('http://www.w3.org/2000/svg','path')
+fan.setAttribute('class','sight')
+function makeArrows(){
+ $('Ways').replaceChildren()
+ for(const edge of links[index]){
+  const b=document.createElement('button')
+  b.dataset.num=pad(edge.to+1);b.className="way";b.hidden=true
+  b.innerHTML='<svg viewBox="0 0 56 32" aria-hidden="true"><path d="M3 20 28 4 53 20 53 29 28 15 3 29Z"/></svg><span></span>'
+  b.querySelector('span').textContent=pad(edge.to+1)+' '+stops[edge.to][4]
+  b.onclick=()=>{
+   if(!photo)return
+   if(b.dataset.side){yaw=edge.at;repaint()}
+   else reveal(edge.to,false,yaw+origin[index]-origin[edge.to])
+   canvas.focus({preventScroll:true})
+  }
+  edge.el=b
+  $('Ways').append(b)
+ }
+}
+function project(w,f){
+ const half=Math.atan(w/(2*f)),angle=yaw+origin[index]
+ const x=stops[index][0],y=stops[index][1]-25
+ const a=135*Math.cos(half),b=135*Math.sin(half)
+ fan.setAttribute('d','M0 0 L'+a+' '+(-b)+' A135 135 0 0 1 '+a+' '+b+' Z')
+ fan.setAttribute('transform','translate('+x+' '+y+') rotate('+angle+')')
+ const sides={left:0,right:0}
+ for(const edge of links[index]){
+  const el=edge.el,d=delta(edge.at-yaw),outside=Math.abs(d)>half/rad
+  const side=outside?(d<0?'left':'right'):''
+  el.hidden=false
+  if(el.dataset.side!==side){
+   el.dataset.side=side
+   el.setAttribute('aria-label',stops[edge.to][4]+(side?' 방향 보기':' 이동'))
+  }
+  el.style.top=side?(38+24*sides[side]++)+'%':'68%'
+  el.style.left=side?(side==='left'?'26px':'calc(100% - 26px)'):'clamp(72px,'+(50+100*f*Math.tan(d*rad)/w)+'%,100% - 72px)'
+  el.style.setProperty('--turn',(side?(d<0?-90:90):d*.75)+'deg')
+ }
+}
+
 function draw(){
  raf=0
  if(!photo||!dialog.open)return
@@ -43,6 +106,7 @@ function draw(){
   const sw=unit*2*f/(dx*dx+f*f)
   ctx.drawImage(photo,Math.max(0,Math.min(W-sw,sx-sw/2)),(H-sh)/2,sw,sh,x,0,2,h)
  }
+ project(w,f)
  const angle=Math.round((yaw-stops[index][2]+720)%360)%360
  dialog.querySelector('output').textContent=angle===0?'정면 0°':angle===180?'뒤 180°':angle<180?'오른쪽 '+angle+'°':'왼쪽 '+(360-angle)+'°'
 }
@@ -67,16 +131,17 @@ canvas.onlostpointercapture=()=>drag=null
 canvas.onkeydown=e=>{
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();rotate(e.key==='ArrowLeft'?-8:8)}
 }
-function reveal(i,preview=false){
+function reveal(i,preview=false,heading){
  if(i<0||i>=stops.length)return
  const token=++version
  index=i
  const [x,y,front,time,name]=stops[i]
- yaw=front
+ yaw=heading??front
+ makeArrows()
  dialog.classList.toggle('preview',preview)
  $('Name').textContent=name
  $('Index').textContent='세관   '+pad(i+1)+' / 26    '+pad(Math.floor(time/60))+':'+pad(time%60)
- $('Prev').disabled=i===0;$('Next').disabled=i===stops.length-1
+
  list.value=String(i)
  for(const group of [layer,track])group.querySelectorAll('button').forEach((el,j)=>el.classList.toggle('active',j===i))
  if(!dialog.open)dialog.showModal()
@@ -88,8 +153,8 @@ function reveal(i,preview=false){
  image.onload=()=>{
   if(token!==version)return
   photo=image;size()
-  $('Guide').textContent='↔ 좌우로 밀어 360° 둘러보기'
-  if(!preview&&i+1<stops.length)new Image().src=url(i+1)
+  $('Guide').textContent='좌우로 돌리기 · 화살표로 이동'
+  if(!preview)for(const edge of links[i])new Image().src=url(edge.to)
  }
  image.onerror=()=>{if(token===version)$('Guide').textContent='불러오기 실패 · 정면을 눌러 재시도'}
  image.src=url(i)
@@ -100,10 +165,8 @@ function locate(i){
 }
 $('Close').onclick=()=>dialog.close()
 dialog.onclose=()=>{version++;photo=null;drag=null;if(active&&index>=0)locate(index)}
-$('Open').onclick=()=>reveal(index)
-$('Front').onclick=()=>{if(!photo)return reveal(index);yaw=stops[index][2];repaint()}
-$('Prev').onclick=()=>reveal(index-1)
-$('Next').onclick=()=>reveal(index+1)
+$('Open').onclick=()=>reveal(index,false,yaw)
+$('Front').onclick=()=>{if(!photo)return reveal(index,false,yaw);yaw=stops[index][2];repaint()}
 list.onchange=()=>reveal(+list.value)
 for(const group of [layer,track]){
  const main=group===layer
@@ -120,6 +183,7 @@ for(const group of [layer,track]){
   group.append(b)
  })
 }
+track.querySelector('svg').append(fan)
 let suggest=true
 function toggle(on,keep=false){
  active=on
