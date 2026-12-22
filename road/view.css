@@ -34,7 +34,6 @@ body:has(#roadDialog[open]){overflow:hidden}
  #roadDialog header,#roadDialog footer{gap:6px;padding:9px}
  #roadDialog strong{font-size:16px}
  #roadDialog button,#roadDialog select{font-size:13px;padding:0 8px}
- #roadDialog footer select{order:-1;min-width:100%;width:100%;max-width:none}
  #roadDialog footer button{flex:1}
  #roadTrack button{width:9px;height:9px}
  #roadDialog p{font-size:11px}
@@ -49,7 +48,7 @@ body:has(#roadDialog[open]){overflow:hidden}
 #roadDialog header{justify-content:space-between}
 #roadDialog button:hover{border-color:#98f1dc}
 #roadDialog canvas:focus-visible{outline:2px solid #85ffda;outline-offset:-2px}
-#roadPins button{width:var(--rs);height:var(--rs);font-size:var(--rf)}
+#roadPins button{width:var(--rs);height:var(--rs);font-size:0}
 #roadDialog footer{margin:0;border:0}
 #roadDialog #roadTrack button{padding:0;min-width:0}
 #roadPins button::before{content:"";position:absolute;inset:-4px;border-radius:50%}
@@ -60,18 +59,14 @@ body:has(#roadDialog[open]){overflow:hidden}
 #roadWays{position:absolute;inset:0;pointer-events:none}
 #roadWays .way{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;touch-action:manipulation;padding:0;border:none;background:transparent;width:74px;height:58px;filter:drop-shadow(0 2px 3px #000b)}
 #roadWays .way svg{width:54px;display:block;margin:auto;fill:#95ffe2;stroke:#073530;stroke-width:2;transform:rotate(var(--turn))}
-#roadWays .way span{display:block;background:#06191de8;color:#e0fff6;font:600 12px system-ui;border-radius:10px;white-space:nowrap;padding:3px 7px;width:max-content;max-width:145px;position:relative;left:50%;transform:translateX(-50%)}
 #roadWays .way:not([data-side=""]){width:42px;height:44px;border:1px solid #fff7;border-radius:50%;background:#071820b8}
-#roadWays .way:not([data-side=""]) span{display:none}
 #roadWays .way:not([data-side=""]) svg{width:30px;fill:white}
 #roadWays .way:hover svg{fill:#ffce72}
 #roadTrack .sight{fill:#ffcb4baa;stroke:#ffdf8c;stroke-width:2;pointer-events:none}
-#roadDialog footer select.tour{min-width:0;flex:1}
-#roadDialog footer #roadFront{flex:0 0 auto;min-width:64px}
 @media(max-height:500px){#roadDialog:not(.preview) #roadGuide{display:none}}
-#roadWays .way:not([data-side=""])::after{content:attr(data-num);position:absolute;top:37px;left:8px;width:24px;font:600 11px/17px system-ui;color:white;background:#0a2026ed;border-radius:9px}
 @media(min-width:760px) and (min-height:600px){
  #roadTrack{margin-inline:auto;width:min(calc(100% - 32px),max(440px,calc(134dvh - 660px)))}
  #roadDialog #roadTrack button{width:clamp(10px,1.25dvh,16px);height:clamp(10px,1.25dvh,16px)}
  #roadDialog:not(.preview) canvas{height:min(52dvh,calc(96dvh - 355px))}
 }
+#roadDialog:not(.preview) #roadTrack{margin-top:12px}

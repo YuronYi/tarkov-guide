@@ -28,7 +28,7 @@ const stops=[
  [1360,191,0,553,'차량 차고 골목'],
  [1425,155,-84,575,'트레일러 파크 진입로']
 ]
-const $=id=>document.getElementById('road'+id),dialog=$('Dialog'),canvas=dialog.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false}),start=$('Start'),layer=$('Pins'),track=$('Track'),list=$('List')
+const $=id=>document.getElementById('road'+id),dialog=$('Dialog'),canvas=dialog.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false}),start=$('Start'),layer=$('Pins'),track=$('Track')
 const pad=n=>String(n).padStart(2,'0'),url=i=>'road/'+pad(i)+'.webp'
 let active=false,index=-1,yaw=0,photo,drag,raf=0,version=0
 // Local panorama bearings at each end of the recorded paths, in degrees clockwise.
@@ -60,9 +60,8 @@ function makeArrows(){
  $('Ways').replaceChildren()
  for(const edge of links[index]){
   const b=document.createElement('button')
-  b.dataset.num=pad(edge.to+1);b.className="way";b.hidden=true
-  b.innerHTML='<svg viewBox="0 0 56 32" aria-hidden="true"><path d="M3 20 28 4 53 20 53 29 28 15 3 29Z"/></svg><span></span>'
-  b.querySelector('span').textContent=pad(edge.to+1)+' '+stops[edge.to][4]
+  b.dataset.target="CUS-"+pad(edge.to+1);b.className="way";b.hidden=true
+  b.innerHTML='<svg viewBox="0 0 56 32" aria-hidden="true"><path d="M3 20 28 4 53 20 53 29 28 15 3 29Z"/></svg>'
   b.onclick=()=>{
    if(!photo)return
    if(b.dataset.side){yaw=edge.at;repaint()}
@@ -86,10 +85,10 @@ function project(w,f){
   el.hidden=false
   if(el.dataset.side!==side){
    el.dataset.side=side
-   el.setAttribute('aria-label',stops[edge.to][4]+(side?' 방향 보기':' 이동'))
+   el.setAttribute('aria-label',side?(side==='left'?'왼쪽':'오른쪽')+' 길 바라보기':'이 방향으로 이동')
   }
   el.style.top=side?(38+24*sides[side]++)+'%':'68%'
-  el.style.left=side?(side==='left'?'26px':'calc(100% - 26px)'):'clamp(72px,'+(50+100*f*Math.tan(d*rad)/w)+'%,100% - 72px)'
+  el.style.left=side?(side==='left'?'26px':'calc(100% - 26px)'):'clamp(38px,'+(50+100*f*Math.tan(d*rad)/w)+'%,100% - 38px)'
   el.style.setProperty('--turn',(side?(d<0?-90:90):d*.75)+'deg')
  }
 }
@@ -135,14 +134,11 @@ function reveal(i,preview=false,heading){
  if(i<0||i>=stops.length)return
  const token=++version
  index=i
- const [x,y,front,time,name]=stops[i]
+ const front=stops[i][2]
  yaw=heading??front
  makeArrows()
  dialog.classList.toggle('preview',preview)
- $('Name').textContent=name
- $('Index').textContent='세관   '+pad(i+1)+' / 26    '+pad(Math.floor(time/60))+':'+pad(time%60)
 
- list.value=String(i)
  for(const group of [layer,track])group.querySelectorAll('button').forEach((el,j)=>el.classList.toggle('active',j===i))
  if(!dialog.open)dialog.showModal()
  dialog.scrollTop=0
@@ -167,7 +163,6 @@ $('Close').onclick=()=>dialog.close()
 dialog.onclose=()=>{version++;photo=null;drag=null;if(active&&index>=0)locate(index)}
 $('Open').onclick=()=>reveal(index,false,yaw)
 $('Front').onclick=()=>{if(!photo)return reveal(index,false,yaw);yaw=stops[index][2];repaint()}
-list.onchange=()=>reveal(+list.value)
 for(const group of [layer,track]){
  const main=group===layer
  const xy=([x,y])=>main?[554+x/4,840+y/4]:[x,y-25]
@@ -175,9 +170,7 @@ for(const group of [layer,track]){
  group.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 '+w+' '+h+'"><polyline points="'+stops.map(s=>xy(s).join(',')).join(' ')+'" fill="none" stroke="#89ffdf" stroke-width="3" stroke-dasharray="4 5" vector-effect="non-scaling-stroke"/></svg>')
  stops.forEach((p,i)=>{
   const [x,y]=xy(p),b=document.createElement('button')
-  b.setAttribute('aria-label',pad(i+1)+' '+p[4])
-  b.title=p[4]
-  if(main){b.textContent=i+1;list.add(new Option(pad(i+1)+' · '+p[4],i))}
+  b.setAttribute('aria-label','촬영 지점 열기 · 지도 왼쪽에서 '+Math.round(x*100/w)+'%, 위에서 '+Math.round(y*100/h)+'%')
   b.style.left=x/w*100+'%';b.style.top=y/h*100+'%'
   b.onclick=()=>{if(main&&!active)toggle(true,true);reveal(i,main)}
   group.append(b)
@@ -196,7 +189,7 @@ function toggle(on,keep=false){
  if(on&&!keep){region.value='세관';focusArea();dotSize()}
 }
 $("First").onclick=()=>reveal(0)
-function dotSize(){layer.hidden=!active&&(!suggest||scale<2.2);layer.classList.toggle("suggest",!active);layer.style.setProperty("--rs",Math.max(7,Math.min(25,scale*7))+"px");layer.style.setProperty("--rf",scale<1.8?"0px":Math.min(12,scale*4)+"px")}
+function dotSize(){layer.hidden=!active&&(!suggest||scale<2.2);layer.classList.toggle("suggest",!active);layer.style.setProperty("--rs",Math.max(7,Math.min(14,scale*5))+"px")}
 new ResizeObserver(dotSize).observe(picture)
 dotSize()
 start.onclick=()=>{suggest=!active;toggle(!active)}
