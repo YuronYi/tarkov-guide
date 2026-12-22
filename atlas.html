@@ -27,7 +27,7 @@ p{font-size:14px;line-height:1.6;color:#c1c4b9;margin:10px 0}
 strong{color:#ffad66}
 </style>
 <main>
-<nav><a href="maps.html">← 지도 및 정보</a><a href="atlas.svg" target="_blank" rel="noopener">원본 열기 ↗</a></nav>
+<nav><a href="maps.html">← 지도 및 정보</a><a href="atlas.svg?v=2" target="_blank" rel="noopener">원본 열기 ↗</a></nav>
 <h1>전 지역 통합 지도</h1>
 <div class="tools">
 <select id="region" aria-label="지역 바로가기"><option value="">전체 지도</option></select>
@@ -36,7 +36,7 @@ strong{color:#ffad66}
 <button id="reset">전체 보기</button>
 </div>
 <div id="view" tabindex="0" role="region" aria-label="통합 지도. 방향키로 이동할 수 있습니다.">
-<img src="atlas.svg" width="3800" height="5040" draggable="false" alt="타르코프 13개 지역의 지형과 이동 경로, 위험 구역">
+<img src="atlas.svg?v=2" width="3800" height="5040" draggable="false" alt="타르코프 13개 지역의 지형과 이동 경로, 위험 구역">
 </div>
 <div class="key">
 <span><i style="background:#e33"></i>지뢰·클레이모어</span>
@@ -51,18 +51,18 @@ strong{color:#ffad66}
 </main>
 <script>
 const view=document.querySelector('#view'),img=view.querySelector('img'),region=document.querySelector('#region')
-const areas={'등대':[530,3190,1080,1880],'등대 택시 · 리저브':[880,2530,620,540],'공장':[1510,1750,380,400],'그라운드 제로':[3430,870,560,720],'리저브':[1370,2700,850,800],'미궁':[2980,3100,750,770],'삼림':[1200,970,1600,1650],'세관':[1925,2130,1240,850],'쇄빙선':[630,4130,610,800],'연구소':[2230,785,620,620],'인터체인지':[3070,1900,1220,1130],'타르코프 시내':[2870,875,800,1060],'터미널':[2410,4280,1110,1320],'해안선':[1570,3550,1760,1310]}
+const areas={'등대':[530,3190,1080,1880],'등대 택시 · 리저브':[880,2530,620,540],'공장':[1510,1750,380,400],'그라운드 제로':[3430,870,560,720],'리저브':[1370,2700,850,800],'미궁':[2999,3194,165,148],'삼림':[1200,970,1600,1650],'세관':[1925,2130,1240,850],'쇄빙선':[630,4130,610,800],'연구소':[2247,829,345,268],'인터체인지':[3070,1900,1220,1130],'타르코프 시내':[2870,875,800,1060],'터미널':[2410,4280,1110,1320],'해안선':[1570,3550,1760,1310]}
 for(const name of Object.keys(areas))region.add(new Option(name,name))
 let scale=1
 function show(x,y,k){
  const min=Math.min(view.clientWidth/3800,view.clientHeight/5040)
- scale=Math.min(3,Math.max(min,k))
+ scale=Math.min(6,Math.max(min,k))
  img.style.width=3800*scale+'px'
  img.style.marginTop=Math.max(0,(view.clientHeight-5040*scale)/2)+'px'
  view.scrollLeft=x*scale-view.clientWidth/2
  view.scrollTop=y*scale-view.clientHeight/2
  document.querySelector('#minus').disabled=scale<=min+.0001
- document.querySelector('#plus').disabled=scale>=3
+ document.querySelector('#plus').disabled=scale>=6
 }
 function focusArea(){
  const [x,y,w,h]=areas[region.value]||[1900,2520,3800,5040]
