@@ -35,6 +35,27 @@ select{flex:1;max-width:300px;min-width:0;width:100px}
 i{width:22px;height:12px;display:inline-block}
 p{font-size:14px;line-height:1.6;color:#c1c4b9;margin:10px 0}
 strong{color:#ffad66}
+#view picture{position:relative;margin-inline:auto;overflow:hidden}
+#pins{position:absolute;inset:0;pointer-events:none;user-select:none}
+.pin{position:absolute;display:grid;place-items:center;min-height:0;width:24px;height:24px;transform:translate(-50%,-50%);background:none;border:none;padding:0;color:var(--tone);pointer-events:auto}
+.pin::before{content:'';width:11px;height:11px;background:currentColor;border-radius:3px;border:2px solid #08151e;box-shadow:0 0 0 1px #ffffffab;transform:rotate(45deg)}
+.pin span{position:absolute;top:22px;background:#07121df2;border-radius:4px;padding:2px 5px;white-space:nowrap;font-size:12px;line-height:1.4;font-weight:700;pointer-events:none;display:none}
+.pin.named span,.pin.chosen span,.pin:focus-visible span,.pin:hover span{display:block}
+#pins.small .pin:not(.chosen){width:10px;height:10px}
+#pins.small .pin:not(.chosen)::before{width:5px;height:5px;border-width:1px;border-radius:1px;box-shadow:none}
+.pin.chosen,.pin:hover,.pin:focus-visible{z-index:5}
+.pin:hover,.pin:focus-visible{z-index:6}
+.pin.chosen::before{box-shadow:0 0 0 3px white,0 0 0 5px #111}
+.pin.unknown::before{border-radius:50%;border-style:dashed;background:#1c252a;border-color:currentColor}
+#exitbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#exitbar select{max-width:none;padding-inline:6px;min-height:39px;font-size:14px}
+#exitbar #side{flex:0 0 115px}
+#exitbar label{display:flex;align-items:center;font-size:13px;gap:4px}
+#exitbar input{accent-color:#b5a47a;width:16px;height:16px}
+#exitkey{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;font-size:13px;min-height:28px}
+#exitresult{font-size:14px;line-height:1.6;padding:6px 9px;background:#202a28;border-left:3px solid #b5a47a;overflow-wrap:anywhere}
+#exitresult:empty{display:none}
+@media(max-width:600px){#exitbar label{margin-left:auto}#exitkey{gap:3px 8px;font-size:12px}#view{height:56svh}}
 </style>
 <main>
 <nav><a href="maps.html">← 지도 및 정보</a><a href="atlas-land5.svg" target="_blank" rel="noopener">원본 열기 ↗</a></nav>
@@ -49,16 +70,26 @@ strong{color:#ffad66}
 <button id="fixed" aria-pressed="false">원본 색상</button>
 <button id="vector" aria-pressed="false">벡터 확대</button>
 </div>
+<div id="exitbar">
+<select id="side" aria-label="탈출구 진영"><option value="all">탈출구 전체</option><option value="pmc">PMC 가능</option><option value="scav">스캐브 가능</option><option value="shared">공용만</option><option value="coop">협동만</option><option value="off">표시 끄기</option></select>
+<select id="exitpick" aria-label="탈출구 바로가기"></select>
+<label><input id="extra" type="checkbox">미확인 포함</label>
+</div>
+<div id="exitkey"><span style="color:#83ff91">◆ PMC</span><span style="color:#ffaf55">◆ 스캐브</span><span style="color:#91caff">◆ 공용</span><span style="color:#efa3ff">◆ 협동</span></div>
+<div id="exitresult" role="status"></div>
 <div id="view" tabindex="0" role="region" aria-label="통합 지도. 방향키로 이동할 수 있습니다.">
-<picture><source type="image/webp" media="(prefers-color-scheme: dark)" srcset="atlas-land5.webp"><img src="atlas-land5.svg" width="1536" height="2000" draggable="false" alt="타르코프 13개 지역의 지형과 트랜짓과 주변 지형"></picture>
+<picture><source type="image/webp" media="(prefers-color-scheme: dark)" srcset="atlas-land5.webp"><img src="atlas-land5.svg" width="1536" height="2000" draggable="false" alt="타르코프 13개 지역의 지형과 트랜짓과 주변 지형"><span id="pins"></span></picture>
 </div>
 <div class="key"><a href="atlas-classic.html">기존 위험 구역 지도 ↗</a><span>주변 지형 포함 · 비공식 추정도</span></div>
+<p>지역을 고르면 탈출구 목록이 좁혀집니다. 핀이나 이름을 누르면 해당 위치로 확대됩니다. 공용은 양쪽 진영이 이용할 수 있고 협동은 두 진영이 함께 탈출해야 합니다.</p>
+<p>탈출구는 <a href="https://eftlibrary.com/map-of-tarkov/customs">EFT Library</a>와 <a href="https://tarkov.dev/maps/">tarkov.dev</a>를 참고한 근사 위치입니다. 층이 다른 지점은 겹칠 수 있습니다. 점선 원과 ? 표시는 자료가 엇갈리는 지점입니다. 레이드에서 활성화된 탈출구와 조건을 확인하세요.</p>
 <p>색이 뒤집히면 <b>원본 색상</b>을, 확대했을 때 글자가 흐리면 <b>벡터 확대</b>를 선택하세요.</p>
 <p>지역을 선택하면 해당 위치로 확대됩니다. 지도를 드래그해 이동하세요. 민트색 선은 양방향, 금색 화살표는 단방향 이동을 뜻합니다.</p>
 <p>북부 시가지와 교외, 공항 등 주변 지형은 Nick’s Open World V5를 참고해 재구성했습니다. 금색 지명은 추정 지역입니다.</p>
 <p>대표 층을 모은 비공식 지도입니다. 지역 간 거리와 방향은 추정치이며 표시가 없는 곳에도 위험이 있을 수 있습니다. 레이드 내 경고 표지와 탈출 조건을 우선하세요.</p>
 <p>원도 및 라이선스는 지도 하단에 표시했습니다. <a href="https://github.com/the-hideout/tarkov-dev-svg-maps">지형 도면</a> · <a href="https://eftlibrary.com/">EFT Library</a> · <a href="https://steamdb.info/patchnotes/25187105/">등대 변경 사항</a></p>
 </main>
+<script src="atlas-exits.js?v=1"></script>
 <script>
 const view=document.querySelector('#view'),img=view.querySelector('img'),region=document.querySelector('#region')
 const fixed=document.querySelector('#fixed'),vector=document.querySelector('#vector')
@@ -83,24 +114,90 @@ scheme.addEventListener('change',renderMode)
 renderMode()
 const areas={'등대':[181,1303,370,600],'등대 택시 · 리저브':[327,1097,271,177],'공장':[628,833,108,115],'그라운드 제로':[1042,200,149,190],'리저브':[480,1131,280,267],'미궁':[428,1656,90,90],'삼림':[484,558,555,545],'세관':[744,945,422,250],'쇄빙선':[172,1720,145,224],'연구소':[817,672,133,120],'인터체인지':[1091,823,326,315],'타르코프 시내':[992,448,243,310],'터미널':[878,1738,338,444],'해안선':[582,1434,659,448],'북부 시가지 (추정)':[817,280,1400,360],'교외 (추정)':[1094,641,420,165],'공항 (추정)':[1085,1325,310,355]}
 for(const name of Object.keys(areas))region.add(new Option(name,name))
+const side=document.querySelector('#side'),pick=document.querySelector('#exitpick'),extra=document.querySelector('#extra'),pins=document.querySelector('#pins'),result=document.querySelector('#exitresult')
+const tones={pmc:'#83ff91',scav:'#ffaf55',shared:'#91caff',coop:'#efa3ff'}
+const types={pmc:'PMC',scav:'스캐브',shared:'공용',coop:'PMC + 스캐브 협동'}
+const data=typeof atlasExits==='undefined'?[]:atlasExits
+let chosen=null
+const markers=data.map((p,i)=>{
+ const b=document.createElement('button'),s=document.createElement('span')
+ b.className='pin'+(p.uncertain?' unknown':'')
+ b.style.cssText='left:'+p.x/15.36+'%;top:'+p.y/20+'%;--tone:'+tones[p.kind]
+ s.textContent=(p.uncertain?'? ':'')+p.name
+ b.setAttribute('aria-label',p.map+' '+s.textContent+' · '+types[p.kind])
+ b.tabIndex=-1
+ b.append(s)
+ b.onclick=()=>selectExit(i)
+ pins.append(b)
+ return b
+})
+function matches(p){
+ const f=side.value
+ return (extra.checked||!p.uncertain)&&(f==='all'||p.kind===f||(['pmc','scav'].includes(f)&&['shared','coop'].includes(p.kind)))
+}
+function refreshPins(){
+ pins.classList.toggle('small',scale<.77)
+ const occupied=[]
+ data.forEach((p,i)=>{
+  let b=markers[i],active=i===chosen
+  b.style.display=matches(p)?'grid':'none'
+  b.classList.toggle('chosen',active)
+  b.classList.remove('named')
+  if(!matches(p)||scale<.77||active)return
+  const x=p.x*scale,y=p.y*scale,w=b.firstChild.textContent.length*6.5+8
+  if(occupied.some(([a,c,d])=>Math.abs(x-a)<w+d&&Math.abs(y-c)<24))return
+  if(data.some((q,j)=>i!==j&&matches(q)&&Math.abs(x-q.x*scale)<w+9&&Math.abs(y+20-q.y*scale)<19))return
+  occupied.push([x,y,w])
+  b.classList.add('named')
+ })
+}
+function options(){
+ const groups=new Map()
+ let count=0
+ data.forEach((p,i)=>{
+  if(!matches(p)||region.value&&p.map!==(region.value==='등대 택시 · 리저브'?'등대':region.value))return
+  if(!groups.has(p.map)){const g=document.createElement('optgroup');g.label=p.map;groups.set(p.map,g)}
+  groups.get(p.map).append(new Option((p.uncertain?'? ':'')+p.name+' · '+types[p.kind]+' / '+p.en,String(i)))
+  count++
+ })
+ pick.replaceChildren(new Option(count?'탈출구 찾기 ('+count+')':'해당 탈출구 없음',''),...groups.values())
+ pick.disabled=!count
+ pick.value=chosen===null?'':String(chosen)
+ result.textContent=data.length?'':'탈출구 데이터를 불러오지 못했습니다.'
+ if(chosen!==null){
+  const p=data[chosen]
+  result.textContent=[p.uncertain?'사용 여부 미확인':'',p.map,p.name+' ('+p.en+')',types[p.kind],p.tip].filter(Boolean).join(' · ')
+ }
+}
+function selectExit(i){
+ const p=data[i]
+ chosen=i
+ region.value=p.map
+ options()
+ show(p.x,p.y,Math.max(scale,Math.min(13,view.clientWidth/areas[p.map][2]*2.4,view.clientHeight/areas[p.map][3]*2.4),2))
+}
+pick.onchange=()=>{if(pick.value==='')focusArea();else selectExit(Number(pick.value))}
+side.onchange=extra.onchange=()=>{chosen=null;options();refreshPins()}
 let scale=1
 function show(x,y,k){
  const min=Math.min(view.clientWidth/1536,view.clientHeight/2000)
  scale=Math.min(16,Math.max(min,k))
- img.style.width=1536*scale+'px'
- img.style.marginTop=Math.max(0,(view.clientHeight-2000*scale)/2)+'px'
+ img.parentElement.style.width=img.style.width=1536*scale+'px'
+ img.parentElement.style.marginTop=Math.max(0,(view.clientHeight-2000*scale)/2)+'px'
+ refreshPins()
  view.scrollLeft=x*scale-view.clientWidth/2
  view.scrollTop=y*scale-view.clientHeight/2
  document.querySelector('#minus').disabled=scale<=min+.0001
  document.querySelector('#plus').disabled=scale>=16
 }
 function focusArea(){
+ chosen=null;options()
  const [x,y,w,h]=areas[region.value]||[768,1000,1536,2000]
  show(x,y,Math.min(view.clientWidth/w,view.clientHeight/h))
 }
 function zoom(f){
  show(Math.min(768,view.clientWidth/(2*scale))+view.scrollLeft/scale,
- (view.scrollTop+view.clientHeight/2-parseFloat(img.style.marginTop))/scale,scale*f)
+ (view.scrollTop+view.clientHeight/2-parseFloat(img.parentElement.style.marginTop))/scale,scale*f)
 }
 region.onchange=focusArea
 document.querySelector('#reset').onclick=()=>{region.value='';focusArea()}
@@ -113,7 +210,7 @@ view.onpointerdown=e=>{
 }
 view.onpointermove=e=>{if(drag){view.scrollLeft=drag[2]+drag[0]-e.clientX;view.scrollTop=drag[3]+drag[1]-e.clientY}}
 view.onlostpointercapture=()=>drag=null
-window.addEventListener('resize',focusArea)
+window.addEventListener('resize',()=>chosen===null?focusArea():selectExit(chosen))
 focusArea()
 </script>
 </html>
