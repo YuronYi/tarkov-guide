@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<meta name="theme-color" content="#141614">
+<title>전 지역 통합 지도 | 타르코프 입문 가이드북</title>
+<link rel="stylesheet" href="css/style.css?v=7">
+<style>
+:root{color-scheme:dark;color-scheme:only dark;background:#141614}
+#view,#view img{filter:none!important;opacity:1!important;mix-blend-mode:normal!important}
+#view{isolation:isolate}
+#view picture{display:block}
+.format{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;font-size:14px}
+.format button{flex:1;max-width:182px;font-size:14px;padding:0 5px}
+.format button[aria-pressed=true]{background:#b5a47a;color:#141614;border-color:#b5a47a;font-weight:700}
+
+body{margin:0;background:#141614;color:#e1ded5}
+main{max-width:1440px;margin:auto;padding:12px clamp(10px,3vw,42px) 32px}
+nav,.tools,.key{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav{justify-content:space-between;font-size:14px}
+a{color:#d2bf90;text-decoration:underline;text-underline-offset:4px}
+h1{font-size:clamp(21px,3vw,32px);margin:12px 0}
+button,select{background:#232820;color:#eee9db;font:inherit;font-size:15px;border:1px solid #585d50;border-radius:7px;min-height:44px;padding:0 12px;cursor:pointer}
+button:hover,select:hover{border-color:#c3b07c}
+button:disabled{opacity:.5;cursor:default}
+select{flex:1;max-width:300px;min-width:0;width:100px}
+#plus,#minus{font-size:22px;width:44px}
+#view{border:1px solid #49504a;border-radius:9px;overflow:auto;height:65vh;height:65svh;background:#101c25;margin:10px 0;overscroll-behavior:contain;cursor:grab}
+#view:active{cursor:grabbing}
+#view img{display:block;max-width:none;height:auto;margin:auto;user-select:none}
+.key{gap:6px 18px;font-size:14px}
+.key span{display:flex;align-items:center;gap:6px}
+i{width:22px;height:12px;display:inline-block}
+p{font-size:14px;line-height:1.6;color:#c1c4b9;margin:10px 0}
+strong{color:#ffad66}
+</style>
+<main>
+<nav><a href="maps.html">← 지도 및 정보</a><a href="atlas.svg?v=2" target="_blank" rel="noopener">원본 열기 ↗</a></nav>
+<h1>전 지역 통합 지도</h1>
+<div class="tools">
+<select id="region" aria-label="지역 바로가기"><option value="">전체 지도</option></select>
+<button id="minus" aria-label="축소">−</button>
+<button id="plus" aria-label="확대">+</button>
+<button id="reset">전체 보기</button>
+</div>
+<div class="format" role="group" aria-label="지도 표시 방식">
+<button id="fixed" aria-pressed="false">원본 색상</button>
+<button id="vector" aria-pressed="false">벡터 확대</button>
+</div>
+<div id="view" tabindex="0" role="region" aria-label="통합 지도. 방향키로 이동할 수 있습니다.">
+<picture><source type="image/webp" media="(prefers-color-scheme: dark)" srcset="atlas-color.webp"><img src="atlas.svg?v=2" width="3800" height="5040" draggable="false" alt="타르코프 13개 지역의 지형과 이동 경로, 위험 구역"></picture>
+</div>
+<div class="key">
+<span><i style="background:#e33"></i>지뢰·클레이모어</span>
+<span><i style="background:repeating-linear-gradient(120deg,#ff862a 0 4px,#402315 4px 8px)"></i>경계 저격</span>
+<span><i style="height:0;border-top:3px dashed #ffe345"></i>이동 제한 경계</span>
+<span><i style="background:#de7ad2"></i>위험 유형 미확인</span>
+</div>
+<p>색이 뒤집히면 <b>원본 색상</b>을, 확대했을 때 글자가 흐리면 <b>벡터 확대</b>를 선택하세요.</p>
+<p>지역을 선택하면 해당 위치로 확대됩니다. 지도를 드래그해 이동하세요. 민트색 선은 양방향, 금색 화살표는 단방향 이동을 뜻합니다.</p>
+<p><strong>등대 저격 주의</strong> 택시 탈출구와 리저브 트랜짓이 있는 도로 끝에서 맵 경계 저격을 조심하세요. 삼각형은 주의 지점이며 정확한 피격 범위는 알 수 없습니다.</p>
+<p>대표 층을 모은 비공식 지도입니다. 지역 간 거리와 방향은 추정치이며 표시가 없는 곳에도 위험이 있을 수 있습니다. 레이드 내 경고 표지와 탈출 조건을 우선하세요.</p>
+<p>원도 및 라이선스는 지도 하단에 표시했습니다. <a href="https://github.com/the-hideout/tarkov-dev-svg-maps">지형 도면</a> · <a href="https://eftlibrary.com/">EFT Library</a> · <a href="https://steamdb.info/patchnotes/25187105/">등대 변경 사항</a></p>
+</main>
+<script>
+const view=document.querySelector('#view'),img=view.querySelector('img'),region=document.querySelector('#region')
+const fixed=document.querySelector('#fixed'),vector=document.querySelector('#vector')
+const source=view.querySelector('source'),scheme=matchMedia('(prefers-color-scheme: dark)')
+let preference=null
+try{preference=localStorage.getItem('atlas-display')}catch{}
+function renderMode(){
+ const useFixed=preference?preference==='fixed':scheme.matches
+ source.media=useFixed?'all':'not all'
+ fixed.setAttribute('aria-pressed',String(useFixed))
+ vector.setAttribute('aria-pressed',String(!useFixed))
+}
+function chooseMode(mode){
+ preference=mode
+ try{localStorage.setItem('atlas-display',mode)}catch{}
+ renderMode()
+}
+fixed.onclick=()=>chooseMode('fixed')
+vector.onclick=()=>chooseMode('vector')
+img.onerror=()=>{if(source.media==='all'){preference='vector';renderMode()}}
+scheme.addEventListener('change',renderMode)
+renderMode()
+const areas={'등대':[530,3190,1080,1880],'등대 택시 · 리저브':[880,2530,620,540],'공장':[1510,1750,380,400],'그라운드 제로':[3430,870,560,720],'리저브':[1370,2700,850,800],'미궁':[2999,3194,165,148],'삼림':[1200,970,1600,1650],'세관':[1925,2130,1240,850],'쇄빙선':[630,4130,610,800],'연구소':[2247,829,345,268],'인터체인지':[3070,1900,1220,1130],'타르코프 시내':[2870,875,800,1060],'터미널':[2410,4280,1110,1320],'해안선':[1570,3550,1760,1310]}
+for(const name of Object.keys(areas))region.add(new Option(name,name))
+let scale=1
+function show(x,y,k){
+ const min=Math.min(view.clientWidth/3800,view.clientHeight/5040)
+ scale=Math.min(6,Math.max(min,k))
+ img.style.width=3800*scale+'px'
+ img.style.marginTop=Math.max(0,(view.clientHeight-5040*scale)/2)+'px'
+ view.scrollLeft=x*scale-view.clientWidth/2
+ view.scrollTop=y*scale-view.clientHeight/2
+ document.querySelector('#minus').disabled=scale<=min+.0001
+ document.querySelector('#plus').disabled=scale>=6
+}
+function focusArea(){
+ const [x,y,w,h]=areas[region.value]||[1900,2520,3800,5040]
+ show(x,y,Math.min(view.clientWidth/w,view.clientHeight/h))
+}
+function zoom(f){
+ show(Math.min(1900,view.clientWidth/(2*scale))+view.scrollLeft/scale,
+ (view.scrollTop+view.clientHeight/2-parseFloat(img.style.marginTop))/scale,scale*f)
+}
+region.onchange=focusArea
+document.querySelector('#reset').onclick=()=>{region.value='';focusArea()}
+document.querySelector('#plus').onclick=()=>zoom(1.6)
+document.querySelector('#minus').onclick=()=>zoom(1/1.6)
+let drag
+view.onpointerdown=e=>{
+ if(e.pointerType!=='mouse'||e.button!==0||e.target!==img)return
+ drag=[e.clientX,e.clientY,view.scrollLeft,view.scrollTop];view.setPointerCapture(e.pointerId)
+}
+view.onpointermove=e=>{if(drag){view.scrollLeft=drag[2]+drag[0]-e.clientX;view.scrollTop=drag[3]+drag[1]-e.clientY}}
+view.onlostpointercapture=()=>drag=null
+window.addEventListener('resize',focusArea)
+focusArea()
+</script>
+</html>
