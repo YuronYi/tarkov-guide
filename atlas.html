@@ -56,6 +56,7 @@ strong{color:#ffad66}
 #exitresult:empty{display:none}
 @media(max-width:600px){#exitbar label{margin-left:auto}#exitkey{gap:3px 8px;font-size:12px}#view{height:56svh}}
 </style>
+<link rel="stylesheet" href="road/view.css">
 <main>
 <nav><a href="maps.html">← 지도 및 정보</a><a href="atlas-land5.svg" target="_blank" rel="noopener">원본 열기 ↗</a></nav>
 <h1>전 지역 통합 지도</h1>
@@ -66,6 +67,7 @@ strong{color:#ffad66}
 <button id="reset">전체 보기</button>
 </div>
 <div class="format" role="group" aria-label="지도 표시 방식">
+<button id="roadStart" aria-pressed="false">세관 로드뷰 360°</button>
 <button id="fixed" aria-pressed="false">원본 색상</button>
 <button id="vector" aria-pressed="false">벡터 확대</button>
 </div>
@@ -75,8 +77,9 @@ strong{color:#ffad66}
 <label><input id="extra" type="checkbox">미확인 포함</label>
 </div>
 <div id="exitkey"><span style="color:#83ff91">◆ PMC</span><span style="color:#ffaf55">◆ 스캐브</span><span style="color:#91caff">◆ 공용</span><span style="color:#efa3ff">◆ 협동</span></div>
+<div id="roadHelp" hidden>민트색 지점을 누르면 로드뷰를 볼 수 있어요. <button id="roadFirst">첫 지점부터 보기</button></div>
 <div id="view" tabindex="0" role="region" aria-label="통합 지도. 방향키로 이동할 수 있습니다.">
-<picture><source type="image/webp" media="(prefers-color-scheme: dark)" srcset="atlas-land5.webp"><img src="atlas-land5.svg" width="1536" height="2000" draggable="false" alt="타르코프 13개 지역의 지형과 트랜짓과 주변 지형"><span id="pins"></span></picture>
+<picture><source type="image/webp" media="(prefers-color-scheme: dark)" srcset="atlas-land5.webp"><img src="atlas-land5.svg" width="1536" height="2000" draggable="false" alt="타르코프 13개 지역의 지형과 트랜짓과 주변 지형"><span id="pins"></span><span id="roadPins" hidden></span></picture>
 </div>
 <div id="exitresult" role="status"></div>
 <div class="key"><a href="atlas-classic.html">기존 위험 구역 지도 ↗</a><span>주변 지형 포함 · 비공식 추정도</span></div>
@@ -87,6 +90,19 @@ strong{color:#ffad66}
 <p>북부 시가지와 교외, 공항 등 주변 지형은 Nick’s Open World V5를 참고해 재구성했습니다. 금색 지명은 추정 지역입니다.</p>
 <p>대표 층을 모은 비공식 지도입니다. 지역 간 거리와 방향은 추정치이며 표시가 없는 곳에도 위험이 있을 수 있습니다. 레이드 내 경고 표지와 탈출 조건을 우선하세요.</p>
 <p>원도 및 라이선스는 지도 하단에 표시했습니다. <a href="https://github.com/the-hideout/tarkov-dev-svg-maps">지형 도면</a> · <a href="https://eftlibrary.com/">EFT Library</a> · <a href="https://steamdb.info/patchnotes/25187105/">등대 변경 사항</a></p>
+<dialog id="roadDialog" aria-label="세관 로드뷰">
+<header><div style="flex:1"><small id="roadIndex"></small><br><strong id="roadName"></strong></div><button id="roadClose">지도 복귀 ×</button></header>
+<div id="roadScene"><canvas aria-label="좌우로 드래그하거나 방향키로 둘러보기" tabindex="0"></canvas><output></output><div id="roadGuide"></div></div>
+<footer>
+<button class="intro go" id="roadOpen">360° 로드뷰 보기 →</button>
+<button class="tour" id="roadPrev">← 이전</button>
+<select class="tour" id="roadList" aria-label="로드뷰 지점 선택"></select>
+<button class="tour" id="roadFront">정면</button>
+<button class="tour go" id="roadNext">다음 →</button>
+</footer>
+<div id="roadTrack" class="tour"><img width="1824" height="600" alt="세관 촬영 지점" loading="lazy" src="road/map.webp"></div>
+<p>집하장 → 트레일러 파크 방면 · 촬영 순서대로 이동합니다. 지도 위치와 진행 방향은 추정치이며 선은 지점 간 연결을 나타냅니다.</p>
+</dialog>
 </main>
 <script src="atlas-exits.js?v=1"></script>
 <script>
@@ -261,7 +277,7 @@ view.onpointerdown=e=>{
  flush()
  dragged=pointers.size>0
  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
- const target=e.target.closest('.pin')||view
+ const target=e.target.closest('.pin,#roadPins button')||view
  target.setPointerCapture(e.pointerId)
  anchor()
 }
@@ -295,4 +311,5 @@ window.addEventListener('resize',()=>{
 })
 focusArea()
 </script>
+<script src="road/view.js"></script>
 </html>
