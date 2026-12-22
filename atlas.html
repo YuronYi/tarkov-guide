@@ -10,7 +10,8 @@
 <style>
 :root{color-scheme:dark;color-scheme:only dark;background:#141614}
 #view,#view img{filter:none!important;opacity:1!important;mix-blend-mode:normal!important}
-#view{isolation:isolate}
+#view{isolation:isolate;touch-action:none;overflow-anchor:none;scrollbar-width:none;user-select:none;-webkit-user-select:none}
+#view::-webkit-scrollbar{display:none}
 #view picture{display:block}
 .format{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;font-size:14px}
 .format button{flex:1;max-width:182px;font-size:14px;padding:0 5px}
@@ -74,15 +75,15 @@ strong{color:#ffad66}
 <label><input id="extra" type="checkbox">미확인 포함</label>
 </div>
 <div id="exitkey"><span style="color:#83ff91">◆ PMC</span><span style="color:#ffaf55">◆ 스캐브</span><span style="color:#91caff">◆ 공용</span><span style="color:#efa3ff">◆ 협동</span></div>
-<div id="exitresult" role="status"></div>
 <div id="view" tabindex="0" role="region" aria-label="통합 지도. 방향키로 이동할 수 있습니다.">
 <picture><source type="image/webp" media="(prefers-color-scheme: dark)" srcset="atlas-land5.webp"><img src="atlas-land5.svg" width="1536" height="2000" draggable="false" alt="타르코프 13개 지역의 지형과 트랜짓과 주변 지형"><span id="pins"></span></picture>
 </div>
+<div id="exitresult" role="status"></div>
 <div class="key"><a href="atlas-classic.html">기존 위험 구역 지도 ↗</a><span>주변 지형 포함 · 비공식 추정도</span></div>
-<p>지역을 고르면 탈출구 목록이 좁혀집니다. 핀이나 이름을 누르면 해당 위치로 확대됩니다. 공용은 양쪽 진영이 이용할 수 있고 협동은 두 진영이 함께 탈출해야 합니다.</p>
+<p>지역을 고르면 탈출구 목록이 좁혀집니다. 핀을 누르면 정보가 표시되고, 목록에서 탈출구를 고르면 현재 배율로 해당 위치로 이동합니다. 공용은 양쪽 진영이 이용할 수 있고 협동은 두 진영이 함께 탈출해야 합니다.</p>
 <p>탈출구는 <a href="https://eftlibrary.com/map-of-tarkov/customs">EFT Library</a>와 <a href="https://tarkov.dev/maps/">tarkov.dev</a>를 참고한 근사 위치입니다. 층이 다른 지점은 겹칠 수 있습니다. 점선 원과 ? 표시는 자료가 엇갈리는 지점입니다. 레이드에서 활성화된 탈출구와 조건을 확인하세요.</p>
 <p>색이 뒤집히면 <b>원본 색상</b>을, 확대했을 때 글자가 흐리면 <b>벡터 확대</b>를 선택하세요.</p>
-<p>지역을 선택하면 해당 위치로 확대됩니다. 지도를 드래그해 이동하세요. 민트색 선은 양방향, 금색 화살표는 단방향 이동을 뜻합니다.</p>
+<p>한 손가락으로 지도를 옮기고 두 손가락을 벌리거나 오므려 배율을 조절하세요. 민트색 선은 양방향, 금색 화살표는 단방향 이동을 뜻합니다.</p>
 <p>북부 시가지와 교외, 공항 등 주변 지형은 Nick’s Open World V5를 참고해 재구성했습니다. 금색 지명은 추정 지역입니다.</p>
 <p>대표 층을 모은 비공식 지도입니다. 지역 간 거리와 방향은 추정치이며 표시가 없는 곳에도 위험이 있을 수 있습니다. 레이드 내 경고 표지와 탈출 조건을 우선하세요.</p>
 <p>원도 및 라이선스는 지도 하단에 표시했습니다. <a href="https://github.com/the-hideout/tarkov-dev-svg-maps">지형 도면</a> · <a href="https://eftlibrary.com/">EFT Library</a> · <a href="https://steamdb.info/patchnotes/25187105/">등대 변경 사항</a></p>
@@ -149,7 +150,7 @@ function refreshPins(){
  // Shrink the visible diamond without scaling its touch target or label.
  const fit=Math.min(view.clientWidth/1536,view.clientHeight/2000)
  const progress=fit>0&&fit<16?Math.log(scale/fit)/Math.log(16/fit):0
- pins.style.setProperty('--pin-scale',String(1-.4*progress))
+ pins.style.setProperty('--pin-scale',String(1-.4*Math.sqrt(progress)))
  const occupied=[]
  data.forEach((p,i)=>{
   let b=markers[i],active=i===chosen
@@ -182,48 +183,116 @@ function options(){
   result.textContent=[p.uncertain?'사용 여부 미확인':'',p.map,p.name+' ('+p.en+')',types[p.kind],p.tip].filter(Boolean).join(' · ')
  }
 }
-function selectExit(i){
+function selectExit(i,fromList=false){
  const p=data[i]
  chosen=i
  region.value=p.map
  options()
- show(p.x,p.y,Math.max(scale,Math.min(13,view.clientWidth/areas[p.map][2]*2.4,view.clientHeight/areas[p.map][3]*2.4),2))
+ if(fromList)show(p.x,p.y,scale)
+ else refreshPins()
 }
-pick.onchange=()=>{if(pick.value==='')focusArea();else selectExit(Number(pick.value))}
+pick.onchange=()=>{
+ if(pick.value===''){chosen=null;refreshPins();options()}
+ else selectExit(Number(pick.value),true)
+}
 side.onchange=extra.onchange=()=>{chosen=null;options();refreshPins()}
 let scale=1
+const picture=img.parentElement
+const fitScale=()=>Math.min(view.clientWidth/1536,view.clientHeight/2000)
+const bounded=k=>Math.min(16,Math.max(fitScale(),k))
 function show(x,y,k){
- const min=Math.min(view.clientWidth/1536,view.clientHeight/2000)
- scale=Math.min(16,Math.max(min,k))
- img.parentElement.style.width=img.style.width=1536*scale+'px'
- img.parentElement.style.marginTop=Math.max(0,(view.clientHeight-2000*scale)/2)+'px'
+ const w=view.clientWidth,h=view.clientHeight
+ scale=bounded(k)
+ picture.style.width=img.style.width=1536*scale+'px'
+ picture.style.marginTop=Math.max(0,(h-2000*scale)/2)+'px'
  refreshPins()
- view.scrollLeft=x*scale-view.clientWidth/2
- view.scrollTop=y*scale-view.clientHeight/2
- document.querySelector('#minus').disabled=scale<=min+.0001
+ view.scrollLeft=x*scale-w/2
+ view.scrollTop=y*scale-h/2
+ document.querySelector('#minus').disabled=scale<=fitScale()+.0001
  document.querySelector('#plus').disabled=scale>=16
 }
 function focusArea(){
  chosen=null;options()
  const [x,y,w,h]=areas[region.value]||[768,1000,1536,2000]
- show(x,y,Math.min(view.clientWidth/w,view.clientHeight/h))
+ const fit=Math.min(view.clientWidth/w,view.clientHeight/h)
+ show(x,y,region.value?Math.min(4,fit*.88):fit)
 }
 function zoom(f){
- show(Math.min(768,view.clientWidth/(2*scale))+view.scrollLeft/scale,
- (view.scrollTop+view.clientHeight/2-parseFloat(img.parentElement.style.marginTop))/scale,scale*f)
+ const x=(view.scrollLeft+Math.min(view.clientWidth/2,768*scale))/scale
+ const y=(view.scrollTop+Math.min(view.clientHeight/2,1000*scale))/scale
+ show(x,y,scale*f)
 }
 region.onchange=focusArea
 document.querySelector('#reset').onclick=()=>{region.value='';focusArea()}
-document.querySelector('#plus').onclick=()=>zoom(1.6)
-document.querySelector('#minus').onclick=()=>zoom(1/1.6)
-let drag
-view.onpointerdown=e=>{
- if(e.pointerType!=='mouse'||e.button!==0||e.target!==img)return
- drag=[e.clientX,e.clientY,view.scrollLeft,view.scrollTop];view.setPointerCapture(e.pointerId)
+document.querySelector('#plus').onclick=()=>zoom(1.3)
+document.querySelector('#minus').onclick=()=>zoom(1/1.3)
+
+// Re-anchor whenever a finger joins or leaves, including pinch-to-pan.
+const pointers=new Map()
+let start,frame=0,dragged=false
+function gesture(){
+ const [a,b]=pointers.values()
+ return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}:{...a,d:1}
 }
-view.onpointermove=e=>{if(drag){view.scrollLeft=drag[2]+drag[0]-e.clientX;view.scrollTop=drag[3]+drag[1]-e.clientY}}
-view.onlostpointercapture=()=>drag=null
-window.addEventListener('resize',()=>chosen===null?focusArea():selectExit(chosen))
+function anchor(){
+ const g=gesture(),box=picture.getBoundingClientRect()
+ start={...g,k:scale,x0:view.scrollLeft,y0:view.scrollTop,
+  mapX:(g.x-box.left)/scale,mapY:(g.y-box.top)/scale}
+}
+function paint(){
+ frame=0
+ const g=gesture()
+ if(pointers.size===1){
+  view.scrollLeft=start.x0+start.x-g.x
+  view.scrollTop=start.y0+start.y-g.y
+  return
+ }
+ const k=bounded(start.k*g.d/start.d)
+ const box=view.getBoundingClientRect()
+ const dx=box.left+view.clientLeft+view.clientWidth/2-g.x
+ const dy=box.top+view.clientTop+view.clientHeight/2-g.y
+ show(start.mapX+dx/k,start.mapY+dy/k,k)
+}
+function flush(){
+ if(frame){cancelAnimationFrame(frame);paint()}
+}
+view.onpointerdown=e=>{
+ if(e.button!==0)return
+ flush()
+ dragged=pointers.size>0
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ const target=e.target.closest('.pin')||view
+ target.setPointerCapture(e.pointerId)
+ anchor()
+}
+view.onpointermove=e=>{
+ if(!pointers.has(e.pointerId))return
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ if(!dragged&&Math.hypot(e.clientX-start.x,e.clientY-start.y)<5)return
+ dragged=true
+ if(!frame)frame=requestAnimationFrame(paint)
+}
+function finish(e){
+ if(!pointers.has(e.pointerId))return
+ flush()
+ pointers.delete(e.pointerId)
+ if(pointers.size)anchor()
+}
+view.onpointerup=view.onpointercancel=view.onlostpointercapture=finish
+view.addEventListener('click',e=>{
+ if(dragged&&e.detail){e.preventDefault();e.stopPropagation()}
+},true)
+let lastW=view.clientWidth,lastH=view.clientHeight
+window.addEventListener('resize',()=>{
+ const w=view.clientWidth,h=view.clientHeight
+ if(!w||!h||(w===lastW&&h===lastH))return
+ const fit=scale<=Math.min(lastW/1536,lastH/2000)+.0001
+ const x=(view.scrollLeft+Math.min(lastW/2,768*scale))/scale
+ const y=(view.scrollTop+Math.min(lastH/2,1000*scale))/scale
+ lastW=w;lastH=h
+ show(x,y,fit?fitScale():scale)
+ if(pointers.size)anchor()
+})
 focusArea()
 </script>
 </html>
