@@ -38,14 +38,12 @@ strong{color:#ffad66}
 #view picture{position:relative;margin-inline:auto;overflow:hidden}
 #pins{position:absolute;inset:0;pointer-events:none;user-select:none}
 .pin{position:absolute;display:grid;place-items:center;min-height:0;width:24px;height:24px;transform:translate(-50%,-50%);background:none;border:none;padding:0;color:var(--tone);pointer-events:auto}
-.pin::before{content:'';width:11px;height:11px;background:currentColor;border-radius:3px;border:2px solid #08151e;box-shadow:0 0 0 1px #ffffffab;transform:rotate(45deg)}
-.pin span{position:absolute;top:22px;background:#07121df2;border-radius:4px;padding:2px 5px;white-space:nowrap;font-size:12px;line-height:1.4;font-weight:700;pointer-events:none;display:none}
+.pin::before{content:'';box-sizing:border-box;width:8px;height:8px;background:currentColor;border-radius:1px;border:1px solid #08151e;transform:rotate(45deg) scale(var(--pin-scale,1))}
+.pin span{position:absolute;top:20px;background:#07121df2;border-radius:4px;padding:2px 5px;white-space:nowrap;font-size:12px;line-height:1.4;font-weight:700;pointer-events:none;display:none}
 .pin.named span,.pin.chosen span,.pin:focus-visible span,.pin:hover span{display:block}
-#pins.small .pin:not(.chosen){width:10px;height:10px}
-#pins.small .pin:not(.chosen)::before{width:5px;height:5px;border-width:1px;border-radius:1px;box-shadow:none}
 .pin.chosen,.pin:hover,.pin:focus-visible{z-index:5}
 .pin:hover,.pin:focus-visible{z-index:6}
-.pin.chosen::before{box-shadow:0 0 0 3px white,0 0 0 5px #111}
+.pin.chosen::before{box-shadow:0 0 0 2px white,0 0 0 3px #111}
 .pin.unknown::before{border-radius:50%;border-style:dashed;background:#1c252a;border-color:currentColor}
 #exitbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 #exitbar select{max-width:none;padding-inline:6px;min-height:39px;font-size:14px}
@@ -127,7 +125,19 @@ const markers=data.map((p,i)=>{
  b.setAttribute('aria-label',p.map+' '+s.textContent+' · '+types[p.kind])
  b.tabIndex=-1
  b.append(s)
- b.onclick=()=>selectExit(i)
+ b.onclick=event=>{
+  if(!event?.detail)return selectExit(i)
+  const box=pins.getBoundingClientRect()
+  let nearest=i,best=Infinity
+  data.forEach((q,j)=>{
+   if(!matches(q))return
+   const dx=event.clientX-box.left-q.x*box.width/1536
+   const dy=event.clientY-box.top-q.y*box.height/2000
+   const dist=dx*dx+dy*dy
+   if(dist<best){best=dist;nearest=j}
+  })
+  selectExit(nearest)
+ }
  pins.append(b)
  return b
 })
@@ -136,7 +146,10 @@ function matches(p){
  return (extra.checked||!p.uncertain)&&(f==='all'||p.kind===f||(['pmc','scav'].includes(f)&&['shared','coop'].includes(p.kind)))
 }
 function refreshPins(){
- pins.classList.toggle('small',scale<.77)
+ // Shrink the visible diamond without scaling its touch target or label.
+ const fit=Math.min(view.clientWidth/1536,view.clientHeight/2000)
+ const progress=fit>0&&fit<16?Math.log(scale/fit)/Math.log(16/fit):0
+ pins.style.setProperty('--pin-scale',String(1-.4*progress))
  const occupied=[]
  data.forEach((p,i)=>{
   let b=markers[i],active=i===chosen
