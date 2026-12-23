@@ -2,10 +2,10 @@
 // Source frame key at 4 fps, diagram coordinates, outward and return bearings.
 // Diagrams keep floors separate. Connections are explicit, never inferred from frame order.
 const groups=[
- ['식당 · 홀',[
+ ['레스토랑 · 홀',[
  [366,28,30,-5,180],[428,70,30,0,-93],[471,112,30,32,170],[517,154,30,155,-165],[565,196,30,82,-145],[615,238,30,2,165],[673,280,30,42,-80],[729,324,30,147,-92],[809,324,98,8,166],[855,277,98,64,-75],[903,230,98,-105,54]]],
- ['계단 · 식당 상층',[
- [956,28,95,-122,119],[991,76,95,75,169],[1070,124,95,-71,160],[1109,172,95,-5,143],[1166,222,95,169,-137],[1361,222,35,-31,135],[1424,166,35,-176,-48]]],
+ ['계단 · 레스토랑 상층',[
+ [956,28,95,-122,119],[991,76,95,75,169],[1030,124,95,-124,0],[1070,170,95,-71,160],[1109,216,95,-5,143],[1166,262,95,169,-137],[1209,316,95,23,127],[1259,316,35,111,-160],[1304,264,35,100,-32],[1361,212,35,-31,135],[1424,166,35,-176,-48]]],
  ['오아시스 · 로비',[
  [1516,28,34,63,-126],[1562,78,34,-4,175],[1630,128,34,-97,111],[1686,178,34,-68,158],[1743,228,34,-98,46],[1809,278,34,5,139],[1851,328,34,-73,52],[1909,328,97,-85,24],[2475,178,97,25,-101]]],
  ['오아시스 · 상층',[
@@ -17,7 +17,7 @@ const groups=[
  ['보행로 · 카페',[
  [3695,26,33,5,176],[3754,78,33,8,-167],[3830,130,33,-84,160],[3926,182,33,16,-123],[3976,234,33,100,-153],[4035,286,33,-8,165],[4095,336,33,4,178],[4143,336,98,-124,110],[4208,263,98,75,-166],[4308,190,98,91,-117]]],
  ['로비 · 내부 통로',[
- [4358,26,31,-13,157],[4410,74,31,5,90],[4516,122,31,0,-147],[4563,170,31,-27,172],[4664,218,31,0,-75],[4720,266,31,-20,130],[4773,314,31,123,-123],[4828,314,96,-13,169],[4872,242,96,-107,107],[4461,74,96,2,120]]],
+ [4358,26,31,-13,157],[4410,74,31,5,90],[4516,122,31,0,-147],[4563,170,31,-27,172],[4664,218,31,0,-75],[4720,266,31,-20,130],[4773,314,31,123,-123],[4828,314,96,-13,169],[4872,242,96,-107,107],[4919,183,96,55,-148],[4461,74,96,2,120]]],
  ['회전문 · 매장',[
  [4978,42,66,-69,125],[5032,112,66,-19,173],[5099,182,66,-54,120],[5144,252,66,35,-131],[5206,322,66,104,-158]]],
  ['야외 정원 · 검문소',[
@@ -37,11 +37,11 @@ groups.forEach(([name,rows],group)=>{
 chain(903,956);connect(1424,428,165,-150);connect(517,1516,28,-126)
 connect(1909,1970);connect(1686,2475,-4,-101);connect(2475,2525)
 connect(2972,3016);connect(3617,3695);connect(4308,4358);connect(4410,4461,100,120)
-connect(4872,4978);connect(4978,5310,0,127)
+connect(4919,4978);connect(4978,5310,0,127)
 const rad=Math.PI/180,delta=a=>((a+180)%360+360)%360-180
 const url=id=>'gz/'+id+'.webp',historyStack=[]
 let here,yaw=0,photo,drag,raf=0,version=0,fan
-const eventIds=new Map([[3016,'760.6'],[3173,'802.1']])
+const movie=$('crossing'),skip=$('skip')
 function diagram(){
  const rows=groups[here.group][1]
  select.value=here.group
@@ -67,10 +67,12 @@ function arrows(){
  for(const edge of here.edges){
   const b=document.createElement('button')
   b.className='way';b.hidden=true
+  if(here.id===3173&&edge.to===3365)b.classList.add('hazard')
   b.innerHTML='<svg viewBox="0 0 56 32" aria-hidden="true"><path d="M3 20 28 4 53 20 53 29 28 15 3 29Z"/></svg>'
   b.onclick=()=>{
    if(!photo)return
    if(b.dataset.side){yaw=edge.at;repaint()}
+   else if(here.id===3173&&edge.to===3365)cross()
    else reveal(edge.to,edge.to===3016?14:edge.back+180+delta(yaw-edge.at))
    canvas.focus({preventScroll:true})
   }
@@ -138,13 +140,13 @@ function reveal(id,heading,save=true){
  const ticket=++version
  here=points.get(id);yaw=heading??(id===3016?14:here.front)
  $('back').disabled=!historyStack.length
- $('clip').hidden=!eventIds.has(id)
+ if(!movie.hidden)stopMovie()
  diagram();arrows()
  photo=null;out.textContent='풍경 불러오는 중…'
  const image=new Image()
  image.onload=()=>{
   if(ticket!==version)return
-  photo=image;size();out.textContent=''
+  photo=image;size();out.textContent=here.id===3173?'정류장 방향 이동 시 섬광과 흔들림 주의':''
   for(const edge of here.edges)new Image().src=url(edge.to)
  }
  image.onerror=()=>{if(ticket===version)out.textContent='정면을 눌러 다시 불러오세요'}
@@ -153,20 +155,47 @@ function reveal(id,heading,save=true){
 $('back').onclick=()=>{if(historyStack.length)reveal(...historyStack.pop(),false)}
 $('front').onclick=()=>{if(!photo)return reveal(here.id);yaw=here.id===3016?14:here.front;repaint()}
 $('light').onclick=()=>$('light').setAttribute('aria-pressed',canvas.classList.toggle('lit'))
-select.onchange=()=>reveal(groups[+select.value][1][0][0])
-const dialog=document.querySelector('dialog'),video=document.querySelector('video')
-let incident
-function play(id){
- incident=id
- dialog.querySelector('strong').textContent=id===3016?'지게차 옆 · 폭발 장면':'정류장 옆 · 폭발 장면'
- video.src='gz/'+eventIds.get(id)+'-clip.mp4'
- dialog.showModal()
- video.play().catch(()=>{})
+select.onchange=()=>reveal(groups[+select.value][1][0][0],select.value==='0'?82:undefined)
+
+function stopMovie(){
+ movie.onended=movie.onerror=null
+ movie.pause();movie.hidden=skip.hidden=true
 }
-$('clip').onclick=()=>play(here.id)
-document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>play(+b.dataset.id))
-$('close').onclick=()=>dialog.close()
-dialog.onclose=()=>{video.pause();video.removeAttribute('src');video.load()}
-$('visit').onclick=()=>{dialog.close();reveal(incident);window.scrollTo(0,0)}
-reveal(3016)
+function cross(){
+ if(!movie.hidden)return
+ const finish=()=>{
+  if(movie.hidden)return
+  stopMovie();reveal(3365,-150)
+ }
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches || $('safe').checked)return reveal(3365,-150)
+ skip.onclick=movie.onended=movie.onerror=finish
+ movie.src='gz/crossing.mp4'
+ movie.hidden=skip.hidden=false
+ movie.play().catch(finish)
+}
+const gallery=$('gallery')
+const keys=[...points.keys()].sort((a,b)=>a-b)
+$('total').textContent=groups.length+'개 구역 · '+keys.length+'곳'
+for(const [name,rows] of groups){
+ const heading=document.createElement('h2'),grid=document.createElement('div')
+ heading.textContent=name+' · '+rows.length+'곳'
+ grid.className='grid'
+ for(const [id] of rows){
+  const i=keys.indexOf(id),b=document.createElement('button')
+  b.style.backgroundPosition=(i%7)*100/6+'% '+Math.floor(i/7)*100/12+'%'
+  b.setAttribute('aria-label',name+' 풍경 열기')
+  b.onclick=()=>{gallery.close();reveal(id,id===366?82:undefined);window.scrollTo(0,0)}
+  grid.append(b)
+ }
+ $('tiles').append(heading,grid)
+}
+$('browse').onclick=()=>{
+ if(!movie.hidden)stopMovie()
+ gallery.showModal()
+ gallery.scrollTop=0
+ const buttons=gallery.querySelectorAll('.grid button')
+ ;[...points.keys()].forEach((id,i)=>buttons[i].classList.toggle('current',id===here.id))
+}
+$('close').onclick=()=>gallery.close()
+reveal(366,82)
 })()
