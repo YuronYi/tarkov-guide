@@ -2,19 +2,22 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark"><meta name="darkreader-lock"><meta name="theme-color" content="#0d1619">
 <title>그라운드 제로 로드뷰 | 타르코프 입문 가이드북</title>
-<link rel="stylesheet" href="gz/tour.css?v=3"></head>
+<link rel="stylesheet" href="gz/tour.css?v=4"></head>
 <body><main>
-<header><div><small>GROUND ZERO　/　360°</small><h1>그라운드 제로 로드뷰</h1></div><a href="atlas.html?v=gz3">통합 지도 ↗</a></header>
+<header><div><small>GROUND ZERO　/　360°</small><h1>그라운드 제로 로드뷰</h1></div><a href="atlas.html?v=gz4">통합 지도 ↗</a></header>
 <div class="summary"><b id="total"></b><button id="browse">전체 풍경 보기</button></div>
 <section id="scene">
 <canvas aria-label="드래그 또는 좌우 방향키로 둘러보기" tabindex="0"></canvas>
 <div id="roadWays"></div>
 <button id="front">정면</button><video id="crossing" muted playsinline preload="none" hidden></video><button id="skip" hidden>건너뛰기</button>
 <output aria-live="polite"></output></section>
-<nav><b>촬영 동선도</b><button id="back" disabled>↶ 돌아가기</button><button id="light" aria-pressed="false">밝게</button></nav>
-<div id="track"><svg viewBox="0 0 390 270" aria-hidden="true"></svg></div>
-<p>좌우로 밀어 둘러보고 민트색 화살표로 이동하세요. 화면 가장자리 화살표는 시야를 돌립니다. 점을 누르면 해당 풍경이 열립니다.</p>
-<p>한 장에 모든 길과 층을 펼쳐 표시했어요. 점과 선은 연결 관계를 나타내며 실제 거리와 방향은 다를 수 있어요.</p>
+<nav><b id="where" aria-live="polite"></b><button id="back" disabled>↶ 돌아가기</button><button id="light" aria-pressed="false">밝게</button></nav>
+<div class="tools"><strong>촬영 동선도</strong><button id="overview">전체</button><button id="center">내 위치</button><button id="minus" aria-label="지도 축소">−</button><button id="plus" aria-label="지도 확대">＋</button></div>
+<div id="track"><div id="world"><svg viewBox="0 0 349 489" aria-hidden="true"></svg></div></div>
+<div class="legend"><span>현재 시야</span><span>1층·야외</span><span>2층</span><span>계단참·지하</span></div>
+<p>좌우로 밀어 둘러보고 민트색 화살표로 이동하세요. 화면 가장자리 화살표는 시야를 돌립니다. 지도는 두 손가락으로 확대하거나 축소하세요. 전체 보기에서 점을 누르면 주변이 확대되고, 확대된 점을 누르면 풍경이 열립니다.</p>
+<p>지상 도면에 여러 층을 겹쳐 표시했어요. 위치와 시야는 영상 기반 추정치이며 점선은 사진 간 연결을 뜻해요.</p>
+<p class="credit">도면 <a href="https://github.com/the-hideout/tarkov-dev-svg-maps">Shebuka &amp; contributors · tarkov.dev</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · 층 선택, 색상 변경 및 한글 표기</p>
 <label class="safe"><input type="checkbox" id="safe"> 지뢰 구간 섬광과 화면 흔들림 건너뛰기</label></main>
 <dialog id="gallery" aria-label="전체 촬영 풍경"><header><strong>전체 풍경</strong><button id="close">닫기 ×</button></header><div id="tiles"></div></dialog>
-<script src="gz/tour.js?v=3"></script></body></html>
+<script src="gz/tour.js?v=4"></script></body></html>

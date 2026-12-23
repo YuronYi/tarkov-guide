@@ -1,97 +1,97 @@
 (()=>{
 // Video frame, diagram position and local bearings. Paths are independent of shooting order.
 const stops=[
- [366, 15, 15, -5, 180],
- [428, 45, 15, 0, -93],
- [471, 45, 45, 32, 170],
- [517, 45, 75, 155, -165],
- [565, 75, 75, 82, -145],
- [615, 105, 75, 2, 165],
- [673, 135, 75, 42, -80],
- [729, 165, 75, 147, -92],
- [809, 195, 75, 8, 166],
- [855, 225, 75, 64, -75],
- [903, 255, 75, -105, 54],
- [956, 285, 75, -122, 119],
- [991, 315, 45, 75, 169],
- [1030, 315, 15, -124, 0],
- [1070, 285, 15, -71, 160],
- [1109, 255, 15, -5, 143],
- [1166, 225, 15, 169, -137],
- [1209, 195, 15, 23, 127],
- [1259, 165, 15, 111, -160],
- [1304, 135, 15, 100, -32],
- [1361, 105, 15, -31, 135],
- [1424, 75, 15, -176, -48],
- [1516, 45, 105, 63, -126],
- [1562, 75, 105, -4, 175],
- [1630, 105, 105, -97, 111],
- [1686, 135, 105, -68, 158],
- [1743, 165, 105, -98, 46],
- [1809, 195, 105, 5, 139],
- [1851, 225, 105, -73, 52],
- [1909, 255, 105, -85, 24],
- [1970, 285, 105, 25, 108],
- [2026, 315, 105, -133, 95],
- [2084, 345, 105, 75, 160],
- [2146, 375, 105, -33, 187],
- [2200, 375, 135, -39, 172],
- [2255, 345, 135, -143, 148],
- [2319, 315, 135, 0, 173],
- [2475, 135, 135, 25, -101],
- [2525, 105, 135, 70, -75],
- [2587, 75, 135, 4, 180],
- [2646, 45, 135, 85, -85],
- [2702, 15, 135, -40, 158],
- [2778, 15, 165, -86, 60],
- [2830, 45, 165, -119, 55],
- [2878, 75, 165, -139, 158],
- [2935, 105, 165, 6, -105],
- [2972, 135, 165, -70, -160],
- [3016, 165, 165, 128, -150],
- [3105, 195, 165, -84, 116],
- [3173, 225, 165, -144, 41],
- [3365, 255, 165, -25, -126],
- [3425, 285, 165, -89, 96],
- [3482, 315, 165, 72, -90],
- [3561, 345, 165, -15, -163],
- [3617, 375, 165, 82, -120],
- [3695, 375, 195, 5, 176],
- [3754, 345, 195, 8, -167],
- [3830, 315, 195, -84, 160],
- [3926, 285, 195, 16, -123],
- [3976, 255, 195, 100, -153],
- [4035, 225, 195, -8, 165],
- [4095, 195, 195, 4, 178],
- [4143, 165, 195, -124, 110],
- [4208, 135, 195, 75, -166],
- [4308, 105, 195, 91, -117],
- [4358, 75, 195, -13, 157],
- [4410, 45, 195, 5, 90],
- [4461, 15, 195, 2, 120],
- [4516, 45, 225, 0, -147],
- [4563, 75, 225, -27, 172],
- [4664, 105, 225, 0, -75],
- [4720, 135, 225, -20, 130],
- [4773, 165, 225, 123, -123],
- [4828, 195, 225, -13, 169],
- [4872, 225, 225, -107, 107],
- [4919, 255, 225, 55, -148],
- [4978, 285, 225, -69, 125],
- [5032, 315, 225, -19, 173],
- [5099, 345, 225, -54, 120],
- [5144, 375, 225, 35, -131],
- [5206, 375, 255, 104, -158],
- [5310, 285, 255, -8, 137],
- [5366, 255, 255, -8, 162],
- [5427, 225, 255, -52, 153],
- [5487, 195, 255, 29, -110],
- [5539, 165, 255, -26, 159],
- [5587, 135, 255, -3, -160],
- [5645, 105, 255, 18, -174],
- [5699, 75, 255, -25, 123],
- [5746, 45, 255, -38, 161],
- [5801, 15, 255, -94, -143]
+[366, 128, 231, -3, 180, "퓨전", "2층", "올리브·홀"],
+[428, 127, 234, 6, -116, "퓨전", "1층", "올리브·나선계단"],
+[471, 124, 239, -167, 155, "퓨전", "1층", "올리브·나선계단"],
+[517, 120, 243, 150, -170, "퓨전", "1층", "올리브·갈림길"],
+[565, 134, 239, 78, -133, "퓨전", "1층", "올리브·홀"],
+[615, 143, 236, -3, 125, "퓨전", "1층", "올리브·홀"],
+[673, 134, 227, -51, -95, "퓨전", "1층", "올리브·홀"],
+[729, 145, 223, 150, -76, "퓨전", "1층", "올리브·창가"],
+[809, 128, 223, 4, -173, "퓨전", "1층", "올리브·홀"],
+[855, 121, 224, 85, -75, "퓨전", "1층", "올리브·홀"],
+[903, 119, 230, -102, 50, "퓨전", "1층", "올리브·홀"],
+[956, 114, 229, -125, 117, "퓨전", "1층", "뒷방"],
+[991, 112, 234, 76, -165, "퓨전", "1층", "뒷방"],
+[1030, 110, 239, 4, -122, "퓨전", "1층", "뒷방"],
+[1070, 116, 244, -97, 164, "퓨전", "1층", "뒤쪽계단"],
+[1109, 110, 246, 14, 132, "퓨전", "1→2층", "계단참"],
+[1166, 112, 241, -79, -151, "퓨전", "2층", "계단"],
+[1209, 113, 236, 24, 133, "퓨전", "2층", "계단"],
+[1259, 116, 231, 112, -165, "퓨전", "2층~", "뒤쪽복도"],
+[1304, 121, 235, 96, -26, "퓨전", "2층~", "뒤쪽복도"],
+[1361, 137, 230, -44, 128, "퓨전", "2층", "올리브·홀"],
+[1424, 141, 222, 150, -45, "퓨전", "2층", "올리브·홀"],
+[1516, 118, 248, 58, -125, "퓨전", "1층", "연결복도"],
+[1562, 123, 251, 0, 170, "오아시스", "1층", "연결복도"],
+[1630, 132, 252, -46, 133, "오아시스", "1층", "로비"],
+[1686, 139, 257, -51, 153, "오아시스", "1층", "로비"],
+[1743, 135, 261, -90, 35, "오아시스", "1층", "로비"],
+[1809, 129, 264, 2, 143, "오아시스", "1층", "로비"],
+[1851, 126, 268, -70, 50, "오아시스", "1층", "로비"],
+[1909, 124, 273, -86, 22, "오아시스", "1층", "계단"],
+[1970, 128, 272, 26, 110, "오아시스", "2층", "계단"],
+[2026, 134, 269, -127, 92, "오아시스", "2층", "복도"],
+[2084, 145, 268, 74, 151, "오아시스", "2층", "창가"],
+[2146, 137, 262, -36, 182, "오아시스", "2층", "복도"],
+[2200, 135, 256, -39, 155, "오아시스", "2층", "복도"],
+[2255, 145, 255, -113, 127, "오아시스", "2층", "복도"],
+[2319, 144, 261, 15, 165, "오아시스", "2층", "복도"],
+[2475, 146, 259, 25, -105, "오아시스", "1층", "출입문"],
+[2525, 153, 259, 73, -92, "오아시스", "야외", "정문"],
+[2587, 153, 243, 1, 175, "퓨전", "야외", "보행로"],
+[2646, 153, 226, -91, 91, "퓨전", "야외", "보행로"],
+[2702, 153, 209, -42, 146, "퓨전", "야외", "모퉁이"],
+[2778, 132, 209, -79, 68, "퓨전", "야외", "측면"],
+[2830, 115, 209, -118, 71, "퓨전", "야외", "측면"],
+[2878, 104, 209, -128, 153, "퓨전", "야외", "바깥계단"],
+[2935, 99, 211, 17, -108, "퓨전", "야외", "바깥계단"],
+[2972, 90, 210, -68, -156, "타르타워", "야외", "공사장"],
+[3016, 64, 225, 129, -151, "타르타워", "야외", "공사장"],
+[3105, 60, 238, -85, 136, "타르타워", "야외", "입구"],
+[3173, 54, 254, -143, 38, "타르타워", "1층", "사무실"],
+[3365, 46, 242, -24, -123, "타르타워", "야외", "정류장"],
+[3425, 49, 219, -87, 103, "미라대로", "야외", "도로"],
+[3482, 50, 194, 79, -88, "미라대로", "야외", "도로"],
+[3561, 57, 184, 5, 173, "미라대로", "야외", "도로"],
+[3617, 76, 185, 90, -119, "미라대로", "야외", "버스"],
+[3695, 78, 171, -3, 173, "스카이사이드", "야외", "계단"],
+[3754, 102, 171, 5, -168, "스카이사이드", "야외", "광장"],
+[3830, 134, 171, -82, 170, "ASAP와이너리", "야외", "입구"],
+[3926, 137, 158, -45, -142, "ASAP와이너리", "1층", "매장"],
+[3976, 129, 155, 98, -162, "ASAP와이너리", "1층", "매장"],
+[4035, 131, 148, 123, 170, "ASAP와이너리", "1층", "매장"],
+[4095, 142, 148, -72, 164, "ASAP와이너리", "1층", "매장"],
+[4143, 145, 155, -121, 111, "ASAP와이너리", "1층", "매장"],
+[4208, 130, 143, 68, -167, "ASAP와이너리", "1층", "창고"],
+[4308, 124, 139, 86, -117, "스카이사이드", "1층", "로비"],
+[4358, 131, 131, -11, 149, "스카이사이드", "1층", "로비"],
+[4410, 138, 128, 0, 83, "스카이사이드", "1층", "로비"],
+[4461, 147, 126, 0, 115, "스카이사이드", "1층", "회전문"],
+[4516, 128, 117, 0, -144, "스카이사이드", "1층", "복도"],
+[4563, 114, 117, -34, 174, "스카이사이드", "1층", "계단"],
+[4664, 107, 121, 4, -72, "스카이사이드", "지하~", "연결통로"],
+[4720, 99, 123, -21, 135, "스카이사이드", "지하~", "연결통로"],
+[4773, 90, 123, 126, -130, "스카이사이드", "지하~", "연결통로"],
+[4828, 84, 128, 1, 177, "스카이사이드", "1층~", "서쪽복도"],
+[4872, 78, 128, -107, 111, "스카이사이드", "1층~", "서쪽복도"],
+[4919, 76, 135, 50, -145, "스카이사이드", "1층~", "서쪽복도"],
+[4978, 70, 136, -73, 120, "스카이사이드", "1층", "서쪽로비"],
+[5032, 71, 130, -60, 165, "스카이사이드", "1층", "매장"],
+[5099, 73, 121, -49, 129, "스카이사이드", "1층", "매장"],
+[5144, 79, 118, 43, -126, "스카이사이드", "1층", "매장계단"],
+[5206, 80, 124, 104, -161, "스카이사이드", "2층~", "매장"],
+[5310, 58, 137, 17, 150, "스카이사이드", "야외", "서문"],
+[5366, 55, 150, 16, 159, "스카이사이드", "야외", "서쪽도로"],
+[5427, 58, 159, -45, 150, "스카이사이드", "야외", "서쪽도로"],
+[5487, 47, 151, 18, -118, "미라대로", "야외", "길가"],
+[5539, 44, 136, -9, 149, "미라대로", "야외", "길가"],
+[5587, 46, 109, 0, -177, "미라대로", "야외", "탈출구방면"],
+[5645, 48, 78, 32, -166, "미라대로", "야외", "모퉁이"],
+[5699, 66, 66, -26, 134, "EMERCOM", "야외", "진입로"],
+[5746, 92, 64, -45, 159, "EMERCOM", "야외", "진입로"],
+[5801, 120, 61, -95, -156, "EMERCOM", "야외", "검문소"]
 ]
 const $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false}),track=$('track'),svg=track.querySelector('svg'),out=document.querySelector('output')
 const points=new Map(),chain=(...ids)=>ids.slice(1).forEach((b,i)=>connect(ids[i],b))
@@ -99,9 +99,13 @@ function connect(a,b,at=points.get(a).front,back=points.get(b).back){
  points.get(a).edges.push({to:b,at,back})
  points.get(b).edges.push({to:a,at:back,back:at})
 }
-for(const [id,x,y,front,back] of stops)points.set(id,{id,x,y,front,back,edges:[]})
+for(const [id,x,y,front,back,building,level,spot] of stops){
+ const floor=level.replace('~',' 추정').replace('1→2층','1–2층')
+ const name=[building,floor,spot.replace('·',' · ')].join(' · ')
+ points.set(id,{id,x,y,front,back,building,floor,spot,name,edges:[]})
+}
 chain(366,428,471,517,565,615,673,729,809,855,903,956,991,1030,1070,1109,1166,1209,1259,1304,1361,1424)
-connect(1424,428,165,-150)
+connect(1424,366,-144,95)
 connect(517,1516,28,-126)
 chain(1516,1562,1630,1686,1743,1809,1851,1909,1970,2026,2084,2146,2200,2255,2319)
 connect(1686,2475,-4,-101)
@@ -113,26 +117,83 @@ const rad=Math.PI/180,delta=a=>((a+180)%360+360)%360-180
 const url=id=>'gz/'+id+'.webp?v=3',historyStack=[]
 let here,yaw=0,photo,drag,raf=0,version=0,fan
 const movie=$('crossing'),skip=$('skip')
+const world=$('world'),pins=[]
+let zoom=6,cx=0,cy=0
+function layout(){
+ const w=track.clientWidth,h=track.clientHeight
+ cx=Math.max(0,Math.min(349,cx));cy=Math.max(0,Math.min(489,cy))
+ Object.assign(world.style,{width:349*zoom+'px',height:489*zoom+'px',left:w/2-cx*zoom+'px',top:h/2-cy*zoom+'px'})
+ track.classList.toggle('small',zoom<3.5)
+ $('plus').disabled=zoom>=15
+ $('minus').disabled=zoom<=.6
+}
+function center(){cx=here.x;cy=here.y;layout()}
+$('center').onclick=()=>{zoom=6;center()}
+$('overview').onclick=()=>{zoom=Math.min(track.clientHeight/260,track.clientWidth/200);cx=108;cy=168;layout()}
+function scale(z,x=0,y=0){
+ const next=Math.max(.6,Math.min(15,z))
+ cx+=x*(1/zoom-1/next);cy+=y*(1/zoom-1/next);zoom=next;layout()
+}
+$('plus').onclick=()=>scale(zoom*1.6)
+$('minus').onclick=()=>scale(zoom/1.6)
+const touches=new Map()
+let moved=false,origin
+function gesture(){
+ const [a,b=a]=touches.values(),r=track.getBoundingClientRect()
+ return [(a.clientX+b.clientX)/2-r.left-r.width/2,(a.clientY+b.clientY)/2-r.top-r.height/2,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)]
+}
+track.onpointerdown=e=>{
+ if(!touches.size)moved=false
+ touches.set(e.pointerId,e);e.target.setPointerCapture(e.pointerId);origin=gesture()
+ if(touches.size>1)moved=true
+}
+track.onpointermove=e=>{
+ if(!touches.has(e.pointerId))return
+ touches.set(e.pointerId,e)
+ const [x,y,d]=gesture(),[u,v,s]=origin
+ if(!moved&&Math.hypot(x-u,y-v)<5)return
+ moved=true;cx+=(u-x)/zoom;cy+=(v-y)/zoom
+ scale(s?zoom*d/s:zoom,x,y);origin=[x,y,d]
+}
+track.onpointerup=track.onpointercancel=e=>{touches.delete(e.pointerId);if(touches.size)origin=gesture()}
+track.onwheel=e=>{
+ e.preventDefault()
+ const r=track.getBoundingClientRect()
+ scale(zoom*Math.exp(-e.deltaY*.002),e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)
+}
+new ResizeObserver(layout).observe(track)
+function place(el,x,y){
+ el.style.left=x/349*100+'%';el.style.top=y/489*100+'%'
+ world.append(el)
+}
 function diagram(){
- if(fan){
-  track.querySelectorAll('button').forEach((el,i)=>el.classList.toggle('active',stops[i][0]===here.id))
-  return
- }
+ $('where').textContent=here.name
+ if(!fan){
  let lines=''
- for(const [i,x,y] of stops){
+ for(const p of points.values()){
   const b=document.createElement('button')
-  b.style.left=x/3.9+'%';b.style.top=y/2.7+'%'
-  b.setAttribute('aria-label','동선도 왼쪽에서 '+Math.round(x/3.9)+'%, 위에서 '+Math.round(y/2.7)+'%')
-  b.classList.toggle('active',here.id===i)
-  b.onclick=()=>reveal(i)
-  track.append(b)
-  for(const {to} of points.get(i).edges){
-   const p=points.get(to)
-   if(i<to)lines+='M'+x+' '+y+'L'+p.x+' '+p.y
+  b.className=p.floor.startsWith('2')?'upper':/지하|→/.test(p.floor)?'lower':''
+  b.title=p.name;b.setAttribute('aria-label',p.name)
+  b.onclick=e=>{
+   if(moved&&e.detail)return
+   if(zoom<4){zoom=7;cx=p.x;cy=p.y;layout();return}
+   reveal(p.id)
+  }
+  place(b,p.x,p.y);pins.push([p,b])
+  for(const {to} of p.edges){
+   const q=points.get(to)
+   if(p.id<to)lines+='M'+p.x+' '+p.y+'L'+q.x+' '+q.y
   }
  }
- svg.innerHTML='<path d="'+lines+'" fill="none" stroke="#78cfbe" stroke-width="2" stroke-dasharray="4 3"/><path fill="#ffba4988" stroke="#ffcb77"/>'
+ svg.innerHTML='<path d="'+lines+'" fill="none" stroke="#cbf4f0" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-dasharray="4 4"/><path fill="#ffba4980" stroke="#ffd78a" stroke-width="1.5" vector-effect="non-scaling-stroke"/>'
  fan=svg.lastChild
+ for(const [x,y,t] of [[112,46,'EMERCOM'],[25,103,'미라 대로'],[105,101,'스카이사이드'],[158,144,'ASAP 와이너리'],[115,192,'메인 도로'],[128,216,'퓨전 · 올리브'],[128,282,'오아시스'],[69,264,'타르타워'],[298,124,'테라그룹'],[206,274,'타르뱅크'],[235,325,'엠파이어'],[134,409,'캐피탈 인사이트'],[247,448,'나카타니']]){
+  const el=document.createElement('span');el.textContent=t;place(el,x,y)
+ }
+ }
+ for(const [p,b] of pins)b.classList.toggle('active',p===here)
+ if(zoom<4)zoom=6
+ center()
 }
 function arrows(){
  $('roadWays').replaceChildren()
@@ -141,11 +202,23 @@ function arrows(){
   b.className='way';b.hidden=true
   if(here.id===3173&&edge.to===3365)b.classList.add('hazard')
   b.innerHTML='<svg viewBox="0 0 56 32" aria-hidden="true"><path d="M3 20 28 4 53 20 53 29 28 15 3 29Z"/></svg>'
+  const dest=points.get(edge.to)
+  b.title=dest.name
+  const label=here.building!==dest.building?dest.building:here.floor!==dest.floor?dest.floor:here.edges.length>2?dest.spot.split('·').pop():''
+  if(label){
+   const tag=document.createElement('span');tag.textContent=label;b.append(tag)
+  }
   b.onclick=()=>{
    if(!photo)return
    if(b.dataset.side){yaw=edge.at;repaint()}
    else if(here.id===3173&&edge.to===3365)cross()
-   else reveal(edge.to,edge.to===3016?14:edge.back+180+delta(yaw-edge.at))
+   else {
+    // Face the next opening even when the passage bends or changes levels.
+    const forward=edge.back+180
+    const options=dest.edges.filter(e=>e.to!==here.id)
+    options.sort((a,b)=>Math.abs(delta(a.at-forward))-Math.abs(delta(b.at-forward)))
+    reveal(edge.to,options[0]?.at??forward)
+   }
    canvas.focus({preventScroll:true})
   }
   edge.el=b;$('roadWays').append(b)
@@ -153,21 +226,21 @@ function arrows(){
 }
 function project(w,f){
  const half=Math.atan(w/(2*f))
- const base=here.edges[0],p=points.get(base.to)
+ const base=here.edges.find(e=>points.get(e.to).floor===here.floor&&e.to>here.id)??here.edges.find(e=>points.get(e.to).floor===here.floor)??here.edges[0],p=points.get(base.to)
  const angle=Math.atan2(p.y-here.y,p.x-here.x)/rad+yaw-base.at
- const a=30*Math.cos(half),b=30*Math.sin(half)
- fan.setAttribute('d','M0 0 L'+a+' '+(-b)+' A30 30 0 0 1 '+a+' '+b+' Z')
+ const a=17*Math.cos(half),b=17*Math.sin(half)
+ fan.setAttribute('d','M0 0 L'+a+' '+(-b)+' A17 17 0 0 1 '+a+' '+b+' Z')
  fan.setAttribute('transform','translate('+here.x+' '+here.y+') rotate('+angle+')')
  const sides={left:0,right:0},busy=[]
  for(const edge of here.edges){
   const el=edge.el,d=delta(edge.at-yaw)
   const side=Math.abs(d)>half/rad?(d<0?'left':'right'):''
   el.hidden=false;el.dataset.side=side
-  el.setAttribute('aria-label',side?(d<0?'왼쪽 길 보기':'오른쪽 길 보기'):'이 방향으로 이동')
-  let x=Math.max(44,Math.min(canvas.clientWidth-44,canvas.clientWidth*(.5+f*Math.tan(d*rad)/w)))
+  el.setAttribute('aria-label',(side?(d<0?'왼쪽 보기 · ':'오른쪽 보기 · '):'이동 · ')+el.title)
+  let x=Math.max(53,Math.min(canvas.clientWidth-53,canvas.clientWidth*(.5+f*Math.tan(d*rad)/w)))
   let level=busy.filter(v=>Math.abs(v-x)<70).length
   if(!side)busy.push(x)
-  el.style.top=(side?28+19*sides[side]++:72-19*level)+'%'
+  el.style.top=(side?28+19*sides[side]++:70-22*level)+'%'
   el.style.left=side?(d<0?'26px':'calc(100% - 26px)'):x+'px'
   el.style.setProperty('--turn',(side?(d<0?-90:90):d*.75)+'deg')
  }
@@ -253,7 +326,8 @@ grid.className='grid'
 for(const [id] of stops){
   const i=keys.indexOf(id),b=document.createElement('button')
   b.style.backgroundPosition=(i%7)*100/6+'% '+Math.floor(i/7)*100/12+'%'
-  b.setAttribute('aria-label','풍경 열기 · '+(i+1))
+  b.setAttribute('aria-label',points.get(id).name)
+  b.title=points.get(id).name
   b.onclick=()=>{gallery.close();reveal(id,id===366?82:undefined);window.scrollTo(0,0)}
   grid.append(b)
 }
