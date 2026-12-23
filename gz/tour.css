@@ -1,0 +1,24 @@
+*{box-sizing:border-box}body{background:#0b1316;color:#f6f5eb;font:15px system-ui,sans-serif;margin:0}main{max-width:1080px;margin:auto;padding:12px 14px 42px}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 14px}h1,h2{font-size:clamp(18px,3vw,25px);margin:3px 0}small{color:#84f3d3;font-weight:700;font-size:11px;letter-spacing:.1em}
+button,select,a{appearance:auto;color:#effbf9;font:600 14px system-ui;border:1px solid #415255;border-radius:10px;background:#1b292d;min-height:42px;padding:0 12px;cursor:pointer;white-space:nowrap}button:disabled{opacity:.45}button:hover,select:hover,a:hover{border-color:#70eac8}a{display:grid;align-items:center;text-decoration:none}select{flex:1;min-width:0}
+#scene{position:relative;border-radius:14px;overflow:hidden;background:#121e22}
+canvas{width:100%;height:clamp(300px,55dvh,620px);display:block;touch-action:none;cursor:grab}canvas.lit{filter:brightness(1.45) contrast(.95)}canvas:active{cursor:grabbing}
+#front,#clip,output{position:absolute;background:#071416db;top:10px;right:10px}
+#clip{left:10px;right:auto;color:#ffcc83;border-color:#efac63}
+output{top:auto;bottom:10px;right:50%;transform:translateX(50%);padding:6px 12px;border-radius:20px;font-size:13px;white-space:nowrap;pointer-events:none}output:empty{display:none}
+#track{position:relative;width:min(100%,600px);aspect-ratio:360/132;margin:0 auto;border-radius:12px;background-color:#13232a;background-image:linear-gradient(#c2f9ff0c 1px,transparent 1px),linear-gradient(90deg,#c2f9ff0c 1px,transparent 1px);background-size:22px 22px;overflow:hidden}
+#track svg{position:absolute;inset:0;width:100%;height:100%}
+#track button{position:absolute;transform:translate(-50%,-50%);width:14px;height:14px;min-height:0;background:#96f5d9;border:2px solid #14242a;box-shadow:0 0 0 1px #81d7c2;border-radius:50%;padding:0}
+#track button:before{content:'';position:absolute;inset:-7px}
+#track button.active{background:#ffc060;box-shadow:0 0 0 2px white;z-index:2}
+p{line-height:1.6;font-size:13px;color:#aec1c5;margin:9px 0}
+#events{margin-top:18px;padding-top:12px;border-top:1px solid #324147}h2{font-size:16px;color:#ffce8d}
+dialog{width:min(94vw,740px);background:#121e22;border:1px solid #45555d;border-radius:16px;color:white}dialog::backdrop{background:#02090bea}video{width:100%;display:block}button[aria-pressed=true],#visit{background:#89f4d2;color:#102b25}
+@media(max-width:600px){button,a,select{font-size:13px;padding:0 8px}main{padding:6px 10px 30px}canvas{height:clamp(310px,46dvh,460px)}}
+@media(orientation:landscape) and (max-height:530px){canvas{height:94dvh}}
+#roadWays{position:absolute;inset:0;pointer-events:none}
+#roadWays .way{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;touch-action:manipulation;padding:0;border:none;background:transparent;width:74px;height:58px;filter:drop-shadow(0 2px 3px #000b)}
+#roadWays .way svg{width:54px;display:block;margin:auto;fill:#95ffe2;stroke:#073530;stroke-width:2;transform:rotate(var(--turn))}
+#roadWays .way:not([data-side=""]){width:42px;height:44px;border:1px solid #fff7;border-radius:50%;background:#071820b8}
+#roadWays .way:not([data-side=""]) svg{width:30px;fill:white}
+#roadWays .way:hover svg{fill:#ffce72}
