@@ -437,7 +437,7 @@ function moveTo(edge){
  // The turnstiles open sideways into the hall. The rubble is to the left
  // of the entry direction in the panorama, not opposite the turnstiles.
  // Set the initial view once at the threshold, never animate a turn.
- const entry={'14999/15080':37,'15182/15080':37,'15080/15493':-70,
+ const entry={'16525/16612':15,'14999/15080':37,'15182/15080':37,'15080/15493':-70,
  '15493/15591':17,'15591/15493':-176,'15493/15080':-31,'15080/15182':-28,'11520/11838':-58,'11838/11906':81,'11906/11978':82,'11978/12318':-130,
  '12318/13078':101,'13078/12318':43,'12318/11978':172,'11978/11906':-166,'11906/11838':-85}
  const heading=entry[here.id+'/'+edge.to]
@@ -476,7 +476,7 @@ function arrows(){
  }
  $('roadWays').replaceChildren()
  const ways=here.edges.filter(e=>!(here.id===11623&&e.to===11427))
- if(here.id===16612&&!$('safe').checked&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+ if(here.id===16612&&!$('safe').checked)
   ways.push({to:here.id,at:here.front,office:true})
  here.ways=ways
  for(const edge of ways){
@@ -485,9 +485,9 @@ function arrows(){
   if(here.id===3173&&edge.to===3365)b.classList.add('hazard')
   b.innerHTML='<svg viewBox="0 0 56 32" aria-hidden="true"><path d="M3 20 28 4 53 20 53 29 28 15 3 29Z"/></svg>'
   const dest=points.get(edge.to)
-  b.title=dest.name
+  b.title=edge.office?'사무실 안으로':dest.name
   b.dataset.target=edge.to
-  const label=routeNames[here.id+'/'+edge.to]??(here.id===11623?'로비':here.id===11427?({11838:'계단 직전',11623:'막힌 복도',11520:'로비',11326:'연결 복도'})[edge.to]:(here.id===11236||edge.to===11236||edge.to===13449)?dest.spot:here.building!==dest.building?dest.building:here.floor!==dest.floor?dest.floor:here.edges.length>2?dest.spot.split('·').pop():'')
+  const label=edge.office&&matchMedia('(prefers-reduced-motion: reduce)').matches?'영상 · 섬광 주의':routeNames[here.id+'/'+edge.to]??(here.id===11623?'로비':here.id===11427?({11838:'계단 직전',11623:'막힌 복도',11520:'로비',11326:'연결 복도'})[edge.to]:(here.id===11236||edge.to===11236||edge.to===13449)?dest.spot:here.building!==dest.building?dest.building:here.floor!==dest.floor?dest.floor:here.edges.length>2?dest.spot.split('·').pop():'')
   if(label){
    const tag=document.createElement('span');tag.textContent=label;b.append(tag)
   }
@@ -677,7 +677,7 @@ $('browse').onclick=()=>{
  ;[...points.keys()].forEach((id,i)=>buttons[i].classList.toggle('current',id===here.id))
 }
 $('close').onclick=()=>gallery.close()
-const landings={'#bank-desk':15080,'#bank':15080,'#firestairs':15493,'#ledge':12594,'#lobby':11520,'#hall':11623,'#stairs':11427,'#van':11136,'#garden':13449,'#side-door':11236,'#terragroup':13241,'#parking':10948,'#empire':15182,'#road':10499}
+const landings={'#office':16612,'#bank-desk':15080,'#bank':15080,'#firestairs':15493,'#ledge':12594,'#lobby':11520,'#hall':11623,'#stairs':11427,'#van':11136,'#garden':13449,'#side-door':11236,'#terragroup':13241,'#parking':10948,'#empire':15182,'#road':10499}
 function landing(){
  const id=landings[location.hash]||366
  reveal(id,location.hash==='#bank-desk'?-5:id===366?82:undefined)
