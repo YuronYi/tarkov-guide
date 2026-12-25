@@ -102,9 +102,9 @@ const stops=[
 [11136, 270, 87, 14, "테라그룹", "1층", "주차장·흰색밴"],
 [11236, 251, 106, 133, "테라그룹", "야외", "측면출입구"],
 [11326, 276, 101, 87, "테라그룹", "1층", "연결복도"],
-[11427, 280, 117, -20, "테라그룹", "1층", "계단 앞"],
+[11427, 280, 117, -35, "테라그룹", "1층", "계단 앞"],
 [11520, 288, 132, 39, "테라그룹", "1층", "로비·잔해"],
-[11623, 301, 139, -102, "테라그룹", "1층", "막힌복도"],
+[11623, 301, 139, -92, "테라그룹", "1층", "막힌 복도"],
 [11838, 284, 121, -58, "테라그룹", "1층", "계단 직전 · 전광판"],
 [11906, 289, 113, 81, "테라그룹", "2층", "계단"],
 [11978, 296, 120, -17, "테라그룹", "2층", "대기실"],
@@ -259,10 +259,10 @@ const links=[
 [11136, 11326, -9, -175],
 [11136, 11236, 14, -141],
 [11326, 11427, 87, 175],
-[11427, 11520, -41, 134],
-[11427, 11623, 0, 173],
-[11520, 11623, 39, 173],
-[11427, 11838, -15, -101],
+[11427, 11520, -60, -126],
+[11427, 11623, -44, 178],
+[11520, 11623, 40, 178],
+[11427, 11838, -9, -115],
 [11838, 11906, -58, -159],
 [11906, 11978, 81, 83],
 [11978, 12054, -17, 151],
@@ -326,8 +326,8 @@ const aimY={
  '2878/2935':.78,'2878/2830':.62,'2935/2878':.60,'2972/2935':.62,
  '3561/3695':.60,'3695/3561':.77,'4035/4208':.65,'4208/4308':.61,
  '4563/4664':.76,'4664/4563':.63,'5144/5206':.64,'5539/5587':.61,
- '10948/11030':.72,'11136/11236':.769,'11136/11326':.64,'11427/11838':.78,'11427/11623':.66,
- '11520/11623':.65,'11838/11906':.61,'11906/11838':.77,
+ '10948/11030':.72,'11136/11236':.769,'11136/11326':.64,'11427/11520':.82,'11427/11838':.72,'11427/11623':.79,
+ '11520/11623':.632,'11838/11906':.61,'11906/11838':.77,
  '12318/12407':.75,'12489/12594':.59,'12594/12489':.64,
  '13241/13339':.65,'14999/15080':.62,'15493/15591':.59,
  '15591/15493':.81,'15591/15710':.59,'15710/15591':.78,
@@ -430,6 +430,10 @@ $('scene').after(routeButtons)
 function moveTo(edge){
  if(!photo||!movie.hidden)return
  // Keep travel direction on arrival, without snapping to the next exit.
+ // The turnstiles open sideways into the hall. The rubble is to the left
+ // of the entry direction in the panorama, not opposite the turnstiles.
+ if(edge.to===11623)return reveal(edge.to)
+ if(here.id===11623)return reveal(edge.to,edge.back)
  reveal(edge.to,edge.back+180)
 }
 function arrows(){
@@ -462,7 +466,7 @@ function arrows(){
   const dest=points.get(edge.to)
   b.title=dest.name
   b.dataset.target=edge.to
-  const label=here.id===11427?({11838:'계단 직전',11623:'막힌 복도',11520:'로비',11326:'연결 복도'})[edge.to]:(here.id===11236||edge.to===11236||edge.to===13449)?dest.spot:here.building!==dest.building?dest.building:here.floor!==dest.floor?dest.floor:here.edges.length>2?dest.spot.split('·').pop():''
+  const label=here.id===11623?'로비':here.id===11427?({11838:'계단 직전',11623:'막힌 복도',11520:'로비',11326:'연결 복도'})[edge.to]:(here.id===11236||edge.to===11236||edge.to===13449)?dest.spot:here.building!==dest.building?dest.building:here.floor!==dest.floor?dest.floor:here.edges.length>2?dest.spot.split('·').pop():''
   if(label){
    const tag=document.createElement('span');tag.textContent=label;b.append(tag)
   }
@@ -652,7 +656,7 @@ $('browse').onclick=()=>{
  ;[...points.keys()].forEach((id,i)=>buttons[i].classList.toggle('current',id===here.id))
 }
 $('close').onclick=()=>gallery.close()
-const landings={'#stairs':11427,'#van':11136,'#garden':13449,'#side-door':11236,'#terragroup':13241,'#parking':10948,'#empire':15182,'#road':10499}
+const landings={'#hall':11623,'#stairs':11427,'#van':11136,'#garden':13449,'#side-door':11236,'#terragroup':13241,'#parking':10948,'#empire':15182,'#road':10499}
 function landing(){
  const id=landings[location.hash]||366
  reveal(id,id===366?82:undefined)
