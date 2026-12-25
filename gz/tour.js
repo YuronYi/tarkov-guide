@@ -102,7 +102,7 @@ const stops=[
 [11136, 270, 87, 14, "테라그룹", "1층", "주차장·흰색밴"],
 [11236, 251, 106, 133, "테라그룹", "야외", "측면출입구"],
 [11326, 276, 101, 87, "테라그룹", "1층", "연결복도"],
-[11427, 280, 117, -91, "테라그룹", "1층", "계단 앞"],
+[11427, 280, 117, -20, "테라그룹", "1층", "계단 앞"],
 [11520, 288, 132, 39, "테라그룹", "1층", "로비·잔해"],
 [11623, 301, 139, -102, "테라그룹", "1층", "막힌복도"],
 [11838, 284, 121, -58, "테라그룹", "1층", "계단 직전 · 전광판"],
@@ -261,9 +261,8 @@ const links=[
 [11326, 11427, 87, 175],
 [11427, 11520, -41, 134],
 [11427, 11623, 0, 173],
-[11427, 11906, -99, -159],
 [11520, 11623, 39, 173],
-[11427, 11838, -82, -101],
+[11427, 11838, -15, -101],
 [11838, 11906, -58, -159],
 [11906, 11978, 81, 83],
 [11978, 12054, -17, 151],
@@ -327,7 +326,7 @@ const aimY={
  '2878/2935':.78,'2878/2830':.62,'2935/2878':.60,'2972/2935':.62,
  '3561/3695':.60,'3695/3561':.77,'4035/4208':.65,'4208/4308':.61,
  '4563/4664':.76,'4664/4563':.63,'5144/5206':.64,'5539/5587':.61,
- '10948/11030':.72,'11136/11236':.769,'11136/11326':.64,'11427/11838':.78,'11427/11906':.56,'11427/11623':.66,
+ '10948/11030':.72,'11136/11236':.769,'11136/11326':.64,'11427/11838':.78,'11427/11623':.66,
  '11520/11623':.65,'11838/11906':.61,'11906/11838':.77,
  '12318/12407':.75,'12489/12594':.59,'12594/12489':.64,
  '13241/13339':.65,'14999/15080':.62,'15493/15591':.59,
@@ -430,11 +429,8 @@ routeButtons.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin:9px 0'
 $('scene').after(routeButtons)
 function moveTo(edge){
  if(!photo||!movie.hidden)return
- const dest=points.get(edge.to),forward=edge.back+180
- const options=dest.edges.filter(e=>e.to!==here.id)
- options.sort((a,b)=>Math.abs(delta(a.at-forward))-Math.abs(delta(b.at-forward)))
- const facing={11427:-91,11838:-58,11906:81,11623:-95,16612:15}
- reveal(edge.to,facing[edge.to]??options[0]?.at??forward)
+ // Keep travel direction on arrival, without snapping to the next exit.
+ reveal(edge.to,edge.back+180)
 }
 function arrows(){
  routeButtons.replaceChildren()
@@ -445,11 +441,16 @@ function arrows(){
   const button=document.createElement('button')
   button.textContent=text
   button.style.cssText='flex:1 0 auto;color:#a6f5dd'
-  button.onclick=()=>{moveTo(edge);canvas.focus({preventScroll:true})}
+  button.onclick=()=>{
+   if(!photo||!movie.hidden)return
+   if(edge)moveTo(edge)
+   else reveal(to) // Floor shortcuts do not represent a walkable edge.
+   canvas.focus({preventScroll:true})
+  }
   routeButtons.append(button)
  }
  $('roadWays').replaceChildren()
- const ways=here.edges.filter(e=>!([11906,11623].includes(here.id)&&e.to===11427))
+ const ways=here.edges.filter(e=>!(here.id===11623&&e.to===11427))
  if(here.id===16612&&!$('safe').checked&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
   ways.push({to:here.id,at:here.front,office:true})
  here.ways=ways
@@ -461,7 +462,7 @@ function arrows(){
   const dest=points.get(edge.to)
   b.title=dest.name
   b.dataset.target=edge.to
-  const label=here.id===11427?({11906:'2층 ↑',11838:'계단 직전',11623:'막힌 복도',11520:'로비',11326:'연결 복도'})[edge.to]:(here.id===11236||edge.to===11236||edge.to===13449)?dest.spot:here.building!==dest.building?dest.building:here.floor!==dest.floor?dest.floor:here.edges.length>2?dest.spot.split('·').pop():''
+  const label=here.id===11427?({11838:'계단 직전',11623:'막힌 복도',11520:'로비',11326:'연결 복도'})[edge.to]:(here.id===11236||edge.to===11236||edge.to===13449)?dest.spot:here.building!==dest.building?dest.building:here.floor!==dest.floor?dest.floor:here.edges.length>2?dest.spot.split('·').pop():''
   if(label){
    const tag=document.createElement('span');tag.textContent=label;b.append(tag)
   }
@@ -541,20 +542,31 @@ function size(){
 }
 new ResizeObserver(size).observe(canvas)
 function rotate(d){yaw=(yaw+d+360)%360;repaint()}
+function stopDrag(){drag=null}
 canvas.onpointerdown=e=>{
- if(drag)return
- drag={id:e.pointerId,x:e.clientX};canvas.setPointerCapture(e.pointerId)
+ if(drag||!e.isPrimary||e.button!==0)return
+ canvas.setPointerCapture(e.pointerId)
+ drag={id:e.pointerId,x:e.clientX,active:false}
 }
 canvas.onpointermove=e=>{
- if(drag?.id!==e.pointerId)return
- rotate((drag.x-e.clientX)*50/canvas.clientHeight)
+ if(!drag||drag.id!==e.pointerId)return
+ if(!(e.buttons&1)||!canvas.hasPointerCapture(e.pointerId))return stopDrag()
+ const dx=drag.x-e.clientX
+ if(!drag.active&&Math.abs(dx)<5)return
+ drag.active=true
+ rotate(dx*50/canvas.clientHeight)
  drag.x=e.clientX
 }
-canvas.onlostpointercapture=()=>drag=null
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+ if(drag?.id===e.pointerId)stopDrag()
+}
+window.addEventListener('blur',stopDrag)
+document.addEventListener('visibilitychange',stopDrag)
 canvas.onkeydown=e=>{
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();rotate(e.key==='ArrowLeft'?-8:8)}
 }
 function reveal(id,heading,save=true){
+ stopDrag()
  if(save&&here&&here.id!==id)historyStack.push([here.id,yaw])
  const ticket=++version
  here=points.get(id);yaw=heading??here.front
