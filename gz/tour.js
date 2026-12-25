@@ -485,9 +485,9 @@ function arrows(){
   if(here.id===3173&&edge.to===3365)b.classList.add('hazard')
   b.innerHTML='<svg viewBox="0 0 56 32" aria-hidden="true"><path d="M3 20 28 4 53 20 53 29 28 15 3 29Z"/></svg>'
   const dest=points.get(edge.to)
-  b.title=edge.office?'사무실 안으로':dest.name
+  b.title=edge.office?'들어가기':dest.name
   b.dataset.target=edge.to
-  const label=edge.office&&matchMedia('(prefers-reduced-motion: reduce)').matches?'영상 · 섬광 주의':routeNames[here.id+'/'+edge.to]??(here.id===11623?'로비':here.id===11427?({11838:'계단 직전',11623:'막힌 복도',11520:'로비',11326:'연결 복도'})[edge.to]:(here.id===11236||edge.to===11236||edge.to===13449)?dest.spot:here.building!==dest.building?dest.building:here.floor!==dest.floor?dest.floor:here.edges.length>2?dest.spot.split('·').pop():'')
+  const label=edge.office?'들어가기':routeNames[here.id+'/'+edge.to]??(here.id===11623?'로비':here.id===11427?({11838:'계단 직전',11623:'막힌 복도',11520:'로비',11326:'연결 복도'})[edge.to]:(here.id===11236||edge.to===11236||edge.to===13449)?dest.spot:here.building!==dest.building?dest.building:here.floor!==dest.floor?dest.floor:here.edges.length>2?dest.spot.split('·').pop():'')
   if(label){
    const tag=document.createElement('span');tag.textContent=label;b.append(tag)
   }
