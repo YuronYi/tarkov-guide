@@ -91,7 +91,61 @@ const stops=[
 [5645, 48, 78, 32, -166, "미라대로", "야외", "모퉁이"],
 [5699, 66, 66, -26, 134, "EMERCOM", "야외", "진입로"],
 [5746, 92, 64, -45, 159, "EMERCOM", "야외", "진입로"],
-[5801, 120, 61, -95, -156, "EMERCOM", "야외", "검문소"]
+[5801, 120, 61, -95, -156, "EMERCOM", "야외", "검문소"],
+[10499, 145, 71, 88, -61, "EMERCOM", "야외", "버스정류장"],
+[10594, 158, 72, 5, -174, "EMERCOM", "야외", "횡단보도"],
+[10671, 180, 70, -42, 128, "메인도로", "야외", "버스옆"],
+[10761, 194, 53, 10, -115, "테라그룹", "야외", "주차장진입로"],
+[10862, 209, 48, 33, -118, "테라그룹", "야외", "교차로"],
+[10948, 232, 59, -10, 156, "테라그룹", "1층", "주차장입구"],
+[11030, 251, 72, -18, 157, "테라그룹", "1층", "주차장·A구역"],
+[11136, 270, 87, 0, 149, "테라그룹", "1층", "주차장·흰색밴"],
+[11236, 251, 106, 4, -140, "테라그룹", "야외", "측면출입구"],
+[11326, 276, 101, 86, -157, "테라그룹", "1층", "연결복도"],
+[11427, 280, 117, -15, 168, "테라그룹", "1층", "계단앞"],
+[11520, 288, 132, -42, 136, "테라그룹", "1층", "로비·잔해"],
+[11623, 301, 139, -102, 164, "테라그룹", "1층", "막힌복도"],
+[11838, 284, 121, -58, 118, "테라그룹", "1층", "전광판"],
+[11906, 289, 113, 81, -157, "테라그룹", "2층", "계단"],
+[11978, 296, 120, -26, 85, "테라그룹", "2층", "대기실"],
+[12054, 301, 127, 8, 155, "테라그룹", "2층", "출입문"],
+[12138, 299, 133, 4, -92, "테라그룹", "2층", "사무실복도"],
+[12235, 295, 138, 60, -175, "테라그룹", "2층", "4호실앞"],
+[12318, 289, 141, 42, -105, "테라그룹", "2층", "연구실앞"],
+[12407, 285, 147, -36, 159, "테라그룹", "2층", "연구실"],
+[12489, 284, 158, 82, -130, "테라그룹", "2층", "창가"],
+[12594, 278, 161, 97, -64, "테라그룹", "2층", "외벽난간"],
+[12981, 291, 156, 80, -137, "테라그룹", "2층", "사무실·창가"],
+[13078, 298, 151, -164, 82, "테라그룹", "2층", "사무실·책상"],
+[13241, 267, 144, 10, 168, "테라그룹", "1층", "정문"],
+[13339, 237, 146, -8, 140, "테라그룹", "야외", "분수광장"],
+[13449, 218, 121, -86, 61, "테라그룹", "야외", "정원"],
+[13556, 201, 92, 23, 156, "메인도로", "야외", "차단기"],
+[13712, 175, 111, 12, 165, "메인도로", "야외", "교차로"],
+[13834, 155, 143, 2, -104, "스카이사이드", "야외", "회전문앞"],
+[13945, 172, 181, 8, -114, "메인도로", "야외", "중앙분리대"],
+[14262, 224, 211, 9, 138, "테라그룹", "야외", "남쪽산책로"],
+[14375, 247, 220, 23, -104, "메인도로", "야외", "정류장"],
+[14492, 251, 237, 47, -127, "메인도로", "야외", "차량행렬"],
+[14613, 248, 265, 46, -176, "엠파이어", "야외", "측면통로"],
+[14701, 234, 265, 38, -143, "엠파이어", "야외", "정문앞"],
+[14821, 214, 236, 9, 148, "메인도로", "야외", "노란택시"],
+[14915, 212, 260, -65, 121, "타르뱅크", "야외", "입구앞"],
+[14999, 219, 263, -94, 102, "타르뱅크", "야외", "유리문"],
+[15080, 213, 272, -13, 151, "타르뱅크", "1층", "로비입구"],
+[15182, 233, 283, -32, 168, "엠파이어", "1층", "로비"],
+[15294, 242, 288, 36, -116, "엠파이어", "1층", "에스컬레이터"],
+[15493, 230, 291, -70, 164, "엠파이어", "1층", "비상계단입구"],
+[15591, 225, 293, 13, -158, "엠파이어", "1–5층", "계단참"],
+[15710, 224, 299, 13, -101, "엠파이어", "5층", "계단출입문"],
+[15787, 232, 299, -32, -153, "엠파이어", "5층", "유리벽복도"],
+[15881, 239, 301, 75, -120, "엠파이어", "5층", "사무실옆"],
+[15978, 244, 297, -17, 71, "엠파이어", "5층", "복도끝"],
+[16074, 237, 293, 135, -164, "엠파이어", "5층", "창가사무실"],
+[16351, 220, 278, 94, -5, "타르뱅크", "1층", "계단쪽복도"],
+[16433, 208, 279, -79, 104, "타르뱅크", "1층", "창구"],
+[16525, 216, 285, -9, 153, "타르뱅크", "1층", "복도모퉁이"],
+[16612, 210, 288, 15, -165, "타르뱅크", "1층", "사무실앞"]
 ]
 const $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false}),track=$('track'),svg=track.querySelector('svg'),out=document.querySelector('output')
 const points=new Map(),chain=(...ids)=>ids.slice(1).forEach((b,i)=>connect(ids[i],b))
@@ -113,8 +167,36 @@ chain(2475,2525,2587,2646,2702,2778,2830,2878,2935,2972,3016,3105,3173,3365,3425
 connect(4410,4461,100,120)
 connect(4978,5310,0,127)
 chain(5310,5366,5427,5487,5539,5587,5645,5699,5746,5801)
+// Connections follow traversable openings. Revisited spaces share the same node.
+chain(10499,10594,10671,10761,10862,10948,11030,11136,11326,11427,11520,11623)
+connect(11136,11236,-98,164)
+connect(11427,11838,-92,-94)
+chain(11838,11906,11978,12054,12138,12235,12318,12407,12489,12594)
+connect(12138,12981,98,-139)
+chain(12981,13078)
+connect(12318,13078,-14,3)
+connect(11520,13241,86,168)
+chain(13241,13339,13449,13556,13712,13834,13945,14262,14375,14492,14613,14701,14821,14915,14999,15080)
+connect(10671,13556,53,-92)
+connect(13339,13945,60,-55)
+connect(13945,14821,62,-97)
+connect(14492,14821,109,89)
+connect(14701,15182,-95,176)
+connect(15080,16433,-13,143)
+connect(16433,16351,-79,-101)
+connect(16351,15182,-7,93)
+chain(15182,15294)
+connect(15182,15493,37,174)
+chain(15493,15591,15710,15787,15881,15978,16074)
+connect(15493,16351,6,166)
+connect(16351,16525,94,153)
+chain(16525,16612)
+connect(5801,10499,-92,-61)
+connect(4461,13834,0,94)
+connect(3830,13945,16,158)
+connect(2702,13945,3,104)
 const rad=Math.PI/180,delta=a=>((a+180)%360+360)%360-180
-const url=id=>'gz/'+id+'.webp?v=3',historyStack=[]
+const url=id=>'gz/'+id+'.webp?v='+(id>10000?5:3),historyStack=[]
 let here,yaw=0,photo,drag,raf=0,version=0,fan
 const movie=$('crossing'),skip=$('skip')
 const world=$('world'),pins=[]
@@ -129,7 +211,7 @@ function layout(){
 }
 function center(){cx=here.x;cy=here.y;layout()}
 $('center').onclick=()=>{zoom=6;center()}
-$('overview').onclick=()=>{zoom=Math.min(track.clientHeight/260,track.clientWidth/200);cx=108;cy=168;layout()}
+$('overview').onclick=()=>{zoom=Math.min(track.clientHeight/310,track.clientWidth/340);cx=168;cy=171;layout()}
 function scale(z,x=0,y=0){
  const next=Math.max(.6,Math.min(15,z))
  cx+=x*(1/zoom-1/next);cy+=y*(1/zoom-1/next);zoom=next;layout()
@@ -172,7 +254,7 @@ function diagram(){
  let lines=''
  for(const p of points.values()){
   const b=document.createElement('button')
-  b.className=p.floor.startsWith('2')?'upper':/지하|→/.test(p.floor)?'lower':''
+  b.className=/^[25]층/.test(p.floor)?'upper':/지하|–/.test(p.floor)?'lower':''
   b.title=p.name;b.setAttribute('aria-label',p.name)
   b.onclick=e=>{
    if(moved&&e.detail)return
@@ -187,7 +269,7 @@ function diagram(){
  }
  svg.innerHTML='<path d="'+lines+'" fill="none" stroke="#cbf4f0" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-dasharray="4 4"/><path fill="#ffba4980" stroke="#ffd78a" stroke-width="1.5" vector-effect="non-scaling-stroke"/>'
  fan=svg.lastChild
- for(const [x,y,t] of [[112,46,'EMERCOM'],[25,103,'미라 대로'],[105,101,'스카이사이드'],[158,144,'ASAP 와이너리'],[115,192,'메인 도로'],[128,216,'퓨전 · 올리브'],[128,282,'오아시스'],[69,264,'타르타워'],[298,124,'테라그룹'],[206,274,'타르뱅크'],[235,325,'엠파이어'],[134,409,'캐피탈 인사이트'],[247,448,'나카타니']]){
+ for(const [x,y,t] of [[112,46,'EMERCOM'],[25,103,'미라 대로'],[105,101,'스카이사이드'],[158,144,'ASAP 와이너리'],[115,192,'메인 도로'],[128,216,'퓨전 · 올리브'],[128,282,'오아시스'],[69,264,'타르타워'],[302,97,'테라그룹'],[248,54,'주차장'],[234,167,'분수 광장'],[188,281,'타르뱅크'],[235,325,'엠파이어'],[134,409,'캐피탈 인사이트'],[247,448,'나카타니']]){
   const el=document.createElement('span');el.textContent=t;place(el,x,y)
  }
  }
@@ -197,7 +279,11 @@ function diagram(){
 }
 function arrows(){
  $('roadWays').replaceChildren()
- for(const edge of here.edges){
+ const ways=here.edges.slice()
+ if(here.id===16612&&!$('safe').checked&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  ways.push({to:here.id,at:here.front,office:true})
+ here.ways=ways
+ for(const edge of ways){
   const b=document.createElement('button')
   b.className='way';b.hidden=true
   if(here.id===3173&&edge.to===3365)b.classList.add('hazard')
@@ -211,6 +297,7 @@ function arrows(){
   b.onclick=()=>{
    if(!photo)return
    if(b.dataset.side){yaw=edge.at;repaint()}
+   else if(edge.office)office()
    else if(here.id===3173&&edge.to===3365)cross()
    else {
     // Face the next opening even when the passage bends or changes levels.
@@ -232,15 +319,15 @@ function project(w,f){
  fan.setAttribute('d','M0 0 L'+a+' '+(-b)+' A17 17 0 0 1 '+a+' '+b+' Z')
  fan.setAttribute('transform','translate('+here.x+' '+here.y+') rotate('+angle+')')
  const sides={left:0,right:0},busy=[]
- for(const edge of here.edges){
+ for(const edge of here.ways){
   const el=edge.el,d=delta(edge.at-yaw)
   const side=Math.abs(d)>half/rad?(d<0?'left':'right'):''
   el.hidden=false;el.dataset.side=side
   el.setAttribute('aria-label',(side?(d<0?'왼쪽 보기 · ':'오른쪽 보기 · '):'이동 · ')+el.title)
   let x=Math.max(53,Math.min(canvas.clientWidth-53,canvas.clientWidth*(.5+f*Math.tan(d*rad)/w)))
-  let level=busy.filter(v=>Math.abs(v-x)<70).length
+  let level=busy.filter(v=>Math.abs(v-x)<88).length
   if(!side)busy.push(x)
-  el.style.top=(side?28+19*sides[side]++:70-22*level)+'%'
+  el.style.top=(side?24+16*sides[side]++:71-21*level)+'%'
   el.style.left=side?(d<0?'26px':'calc(100% - 26px)'):x+'px'
   el.style.setProperty('--turn',(side?(d<0?-90:90):d*.75)+'deg')
  }
@@ -249,7 +336,7 @@ function draw(){
  raf=0
  if(!photo)return
  const w=canvas.width,h=canvas.height,W=photo.naturalWidth,H=photo.naturalHeight
- const f=Math.max(h/(2*Math.tan(21*Math.PI/180)),w/(2*Math.tan(56*Math.PI/180)))
+ const f=Math.max(h/(2*Math.tan((H-3)*Math.PI/W)),h/(2*Math.tan(21*Math.PI/180)),w/(2*Math.tan(56*Math.PI/180)))
  const middle=W*yaw/360,unit=W/(2*Math.PI)
  for(let x=0;x<w;x++){
   const dx=x+.5-w/2,sx=(middle+unit*Math.atan(dx/f)+W*2)%W
@@ -304,9 +391,29 @@ $('light').onclick=()=>$('light').setAttribute('aria-pressed',canvas.classList.t
 
 function stopMovie(){
  movie.onended=movie.onerror=null
- movie.pause();movie.hidden=skip.hidden=true
+ movie.pause();movie.hidden=skip.hidden=true;movie.muted=true;movie.removeAttribute('src');movie.load()
+}
+$('safe').onchange=()=>{
+ if($('safe').checked&&!movie.hidden)stopMovie()
+ arrows();repaint()
+}
+$('sound').onchange=()=>{if(!movie.hidden)movie.muted=!$('sound').checked}
+function office(){
+ if(!movie.hidden||$('safe').checked)return
+ const ticket=version,previous=yaw
+ const finish=()=>{
+  if(ticket!==version||movie.hidden)return
+  stopMovie();yaw=previous;repaint()
+ }
+ movie.muted=!$('sound').checked
+ movie.src='gz/office.mp4?v=5'
+ skip.onclick=movie.onended=finish
+ movie.onerror=()=>{finish();if(ticket===version)out.textContent='영상을 불러오지 못했어요'}
+ movie.hidden=skip.hidden=false
+ movie.play().catch(finish)
 }
 function cross(){
+ movie.muted=true
  if(!movie.hidden)return
  const finish=()=>{
   if(movie.hidden)return
@@ -326,6 +433,12 @@ grid.className='grid'
 for(const [id] of stops){
   const i=keys.indexOf(id),b=document.createElement('button')
   b.style.backgroundPosition=(i%7)*100/6+'% '+Math.floor(i/7)*100/12+'%'
+  if(id>10000){
+   const j=i-91
+   b.style.backgroundImage='url(gz/preview5.webp?v=5)'
+   b.style.backgroundSize='600% 900%'
+   b.style.backgroundPosition=(j%6)*20+'% '+Math.floor(j/6)*12.5+'%'
+  }
   b.setAttribute('aria-label',points.get(id).name)
   b.title=points.get(id).name
   b.onclick=()=>{gallery.close();reveal(id,id===366?82:undefined);window.scrollTo(0,0)}
@@ -340,5 +453,11 @@ $('browse').onclick=()=>{
  ;[...points.keys()].forEach((id,i)=>buttons[i].classList.toggle('current',id===here.id))
 }
 $('close').onclick=()=>gallery.close()
-reveal(366,82)
+const landings={'#terragroup':13241,'#parking':10948,'#empire':15182,'#road':10499}
+function landing(){
+ const id=landings[location.hash]||366
+ reveal(id,id===366?82:undefined)
+}
+window.addEventListener('hashchange',landing)
+landing()
 })()
