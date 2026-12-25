@@ -336,7 +336,7 @@ const aimY={
  '16351/16525':.62,'16525/16612':.75,'16612/16612':.65
 }
 const rad=Math.PI/180,delta=a=>((a+180)%360+360)%360-180
-const url=id=>'gz/'+id+'.webp?v='+(id>10000?5:3),historyStack=[]
+const url=id=>'gz/'+id+'.webp?v='+(id===15080?15:id>10000?5:3),historyStack=[]
 let here,yaw=0,photo,drag,raf=0,version=0,fan
 const movie=$('crossing'),skip=$('skip')
 const world=$('world'),pins=[]
@@ -659,7 +659,7 @@ for(const [id] of stops){
   b.style.backgroundPosition=(i%7)*100/6+'% '+Math.floor(i/7)*100/12+'%'
   if(id>10000){
    const j=i-91
-   b.style.backgroundImage='url(gz/preview5.webp?v=5)'
+   b.style.backgroundImage='url(gz/preview5.webp?v=15)'
    b.style.backgroundSize='600% 900%'
    b.style.backgroundPosition=(j%6)*20+'% '+Math.floor(j/6)*12.5+'%'
   }
@@ -677,10 +677,10 @@ $('browse').onclick=()=>{
  ;[...points.keys()].forEach((id,i)=>buttons[i].classList.toggle('current',id===here.id))
 }
 $('close').onclick=()=>gallery.close()
-const landings={'#bank':15080,'#firestairs':15493,'#ledge':12594,'#lobby':11520,'#hall':11623,'#stairs':11427,'#van':11136,'#garden':13449,'#side-door':11236,'#terragroup':13241,'#parking':10948,'#empire':15182,'#road':10499}
+const landings={'#bank-desk':15080,'#bank':15080,'#firestairs':15493,'#ledge':12594,'#lobby':11520,'#hall':11623,'#stairs':11427,'#van':11136,'#garden':13449,'#side-door':11236,'#terragroup':13241,'#parking':10948,'#empire':15182,'#road':10499}
 function landing(){
  const id=landings[location.hash]||366
- reveal(id,id===366?82:undefined)
+ reveal(id,location.hash==='#bank-desk'?-5:id===366?82:undefined)
 }
 window.addEventListener('hashchange',landing)
 landing()
