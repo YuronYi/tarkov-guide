@@ -100,7 +100,7 @@ const stops=[
 [10948, 232, 59, 5, "테라그룹", "1층", "주차장입구"],
 [11030, 251, 72, -34, "테라그룹", "1층", "주차장·A구역"],
 [11136, 270, 87, -9, "테라그룹", "1층", "주차장·흰색밴"],
-[11236, 251, 106, 139, "테라그룹", "야외", "측면출입구"],
+[11236, 251, 106, 133, "테라그룹", "야외", "측면출입구"],
 [11326, 276, 101, 87, "테라그룹", "1층", "연결복도"],
 [11427, 280, 117, -36, "테라그룹", "1층", "계단앞"],
 [11520, 288, 132, 39, "테라그룹", "1층", "로비·잔해"],
@@ -118,9 +118,9 @@ const stops=[
 [12981, 291, 156, 80, "테라그룹", "2층", "사무실·창가"],
 [13078, 298, 151, 62, "테라그룹", "2층", "사무실·책상"],
 [13241, 267, 144, 9, "테라그룹", "1층", "정문"],
-[13339, 237, 146, -13, "테라그룹", "야외", "분수광장"],
-[13449, 218, 121, -144, "테라그룹", "야외", "정원"],
-[13556, 201, 92, 24, "메인도로", "야외", "차단기"],
+[13339, 237, 146, -75, "테라그룹", "야외", "분수광장"],
+[13449, 218, 121, 16, "테라그룹", "야외", "정원"],
+[13556, 201, 92, -105, "메인도로", "야외", "차단기"],
 [13712, 175, 111, -84, "메인도로", "야외", "교차로"],
 [13834, 155, 143, -17, "스카이사이드", "야외", "회전문앞"],
 [13945, 172, 181, 6, "메인도로", "야외", "중앙분리대"],
@@ -257,7 +257,7 @@ const links=[
 [10948, 11030, 5, -173],
 [11030, 11136, -34, 161],
 [11136, 11326, -9, -175],
-[11136, 11236, -174, 139],
+[11136, 11236, -174, -141],
 [11326, 11427, 87, 175],
 [11427, 11520, -24, 134],
 [11520, 11623, 39, 173],
@@ -275,9 +275,12 @@ const links=[
 [13078, 12981, 62, 130],
 [11520, 13241, -165, -162],
 [13241, 13339, 9, 165],
-[13339, 13449, -13, 134],
-[13449, 13556, -144, 154],
-[13556, 13712, 24, 100],
+[13339, 13449, -75, 134],
+// Garden paths meet the parking side door and the main road independently of recording order.
+[13449, 11236, 16, 133],
+[13449, 13712, -143, 124],
+[13449, 13556, -15, -161],
+[13556, 13712, -105, 163],
 [13712, 13834, -84, 168],
 [13834, 13945, -17, -172],
 [13945, 14262, 6, -153],
@@ -425,7 +428,7 @@ function arrows(){
   const dest=points.get(edge.to)
   b.title=dest.name
   b.dataset.target=edge.to
-  const label=here.building!==dest.building?dest.building:here.floor!==dest.floor?dest.floor:here.edges.length>2?dest.spot.split('·').pop():''
+  const label=(here.id===11236||edge.to===11236||edge.to===13449)?dest.spot:here.building!==dest.building?dest.building:here.floor!==dest.floor?dest.floor:here.edges.length>2?dest.spot.split('·').pop():''
   if(label){
    const tag=document.createElement('span');tag.textContent=label;b.append(tag)
   }
@@ -448,7 +451,7 @@ function arrows(){
 }
 function project(w,f){
  const half=Math.atan(w/(2*f))
- const base=here.edges.find(e=>points.get(e.to).floor===here.floor&&e.to>here.id)??here.edges.find(e=>points.get(e.to).floor===here.floor)??here.edges[0],p=points.get(base.to)
+ const base=here.edges.find(e=>here.id===13449&&e.to===11236)??here.edges.find(e=>points.get(e.to).floor===here.floor&&e.to>here.id)??here.edges.find(e=>points.get(e.to).floor===here.floor)??here.edges[0],p=points.get(base.to)
  const angle=Math.atan2(p.y-here.y,p.x-here.x)/rad+yaw-base.at
  const a=17*Math.cos(half),b=17*Math.sin(half)
  fan.setAttribute('d','M0 0 L'+a+' '+(-b)+' A17 17 0 0 1 '+a+' '+b+' Z')
@@ -610,7 +613,7 @@ $('browse').onclick=()=>{
  ;[...points.keys()].forEach((id,i)=>buttons[i].classList.toggle('current',id===here.id))
 }
 $('close').onclick=()=>gallery.close()
-const landings={'#terragroup':13241,'#parking':10948,'#empire':15182,'#road':10499}
+const landings={'#garden':13449,'#side-door':11236,'#terragroup':13241,'#parking':10948,'#empire':15182,'#road':10499}
 function landing(){
  const id=landings[location.hash]||366
  reveal(id,id===366?82:undefined)
