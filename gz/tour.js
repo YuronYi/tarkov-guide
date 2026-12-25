@@ -102,10 +102,10 @@ const stops=[
 [11136, 270, 87, 14, "테라그룹", "1층", "주차장·흰색밴"],
 [11236, 251, 106, 133, "테라그룹", "야외", "측면출입구"],
 [11326, 276, 101, 87, "테라그룹", "1층", "연결복도"],
-[11427, 280, 117, -36, "테라그룹", "1층", "계단앞"],
+[11427, 280, 117, -91, "테라그룹", "1층", "계단 앞"],
 [11520, 288, 132, 39, "테라그룹", "1층", "로비·잔해"],
 [11623, 301, 139, -102, "테라그룹", "1층", "막힌복도"],
-[11838, 284, 121, -57, "테라그룹", "1층", "전광판"],
+[11838, 284, 121, -58, "테라그룹", "1층", "계단 직전 · 전광판"],
 [11906, 289, 113, 81, "테라그룹", "2층", "계단"],
 [11978, 296, 120, -17, "테라그룹", "2층", "대기실"],
 [12054, 301, 127, 23, "테라그룹", "2층", "출입문"],
@@ -259,9 +259,11 @@ const links=[
 [11136, 11326, -9, -175],
 [11136, 11236, 14, -141],
 [11326, 11427, 87, 175],
-[11427, 11520, -24, 134],
+[11427, 11520, -41, 134],
+[11427, 11623, 0, 173],
+[11427, 11906, -99, -159],
 [11520, 11623, 39, 173],
-[11427, 11838, -101, -117],
+[11427, 11838, -82, -101],
 [11838, 11906, -58, -159],
 [11906, 11978, 81, 83],
 [11978, 12054, -17, 151],
@@ -325,7 +327,7 @@ const aimY={
  '2878/2935':.78,'2878/2830':.62,'2935/2878':.60,'2972/2935':.62,
  '3561/3695':.60,'3695/3561':.77,'4035/4208':.65,'4208/4308':.61,
  '4563/4664':.76,'4664/4563':.63,'5144/5206':.64,'5539/5587':.61,
- '10948/11030':.72,'11136/11236':.769,'11136/11326':.64,'11427/11838':.79,
+ '10948/11030':.72,'11136/11236':.769,'11136/11326':.64,'11427/11838':.78,'11427/11906':.56,'11427/11623':.66,
  '11520/11623':.65,'11838/11906':.61,'11906/11838':.77,
  '12318/12407':.75,'12489/12594':.59,'12594/12489':.64,
  '13241/13339':.65,'14999/15080':.62,'15493/15591':.59,
@@ -414,9 +416,40 @@ function diagram(){
  if(zoom<4)zoom=6
  center()
 }
+// The same staircase / doorway serves two destinations on the way back.
+const choices=new Map([
+ [11427,[[11906,'↑ 2층 바로 가기'],[11838,'계단 직전 뷰'],[11623,'막힌 복도'],[11520,'로비']]],
+ [11906,[[11838,'↓ 계단 직전 뷰'],[11427,'↓ 1층 계단 앞']]],
+ [11623,[[11427,'계단 앞'],[11520,'로비']]],
+ [11838,[[11906,'↑ 2층 바로 가기'],[11427,'계단 앞']]]
+])
+const routeButtons=document.createElement('div')
+routeButtons.setAttribute('role','group')
+routeButtons.setAttribute('aria-label','바로 이동')
+routeButtons.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin:9px 0'
+$('scene').after(routeButtons)
+function moveTo(edge){
+ if(!photo||!movie.hidden)return
+ const dest=points.get(edge.to),forward=edge.back+180
+ const options=dest.edges.filter(e=>e.to!==here.id)
+ options.sort((a,b)=>Math.abs(delta(a.at-forward))-Math.abs(delta(b.at-forward)))
+ const facing={11427:-91,11838:-58,11906:81,11623:-95,16612:15}
+ reveal(edge.to,facing[edge.to]??options[0]?.at??forward)
+}
 function arrows(){
+ routeButtons.replaceChildren()
+ const shortcuts=choices.get(here.id)||[]
+ routeButtons.hidden=!shortcuts.length
+ for(const [to,text] of shortcuts){
+  const edge=here.edges.find(e=>e.to===to)
+  const button=document.createElement('button')
+  button.textContent=text
+  button.style.cssText='flex:1 0 auto;color:#a6f5dd'
+  button.onclick=()=>{moveTo(edge);canvas.focus({preventScroll:true})}
+  routeButtons.append(button)
+ }
  $('roadWays').replaceChildren()
- const ways=here.edges.slice()
+ const ways=here.edges.filter(e=>!([11906,11623].includes(here.id)&&e.to===11427))
  if(here.id===16612&&!$('safe').checked&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
   ways.push({to:here.id,at:here.front,office:true})
  here.ways=ways
@@ -428,7 +461,7 @@ function arrows(){
   const dest=points.get(edge.to)
   b.title=dest.name
   b.dataset.target=edge.to
-  const label=(here.id===11236||edge.to===11236||edge.to===13449)?dest.spot:here.building!==dest.building?dest.building:here.floor!==dest.floor?dest.floor:here.edges.length>2?dest.spot.split('·').pop():''
+  const label=here.id===11427?({11906:'2층 ↑',11838:'계단 직전',11623:'막힌 복도',11520:'로비',11326:'연결 복도'})[edge.to]:(here.id===11236||edge.to===11236||edge.to===13449)?dest.spot:here.building!==dest.building?dest.building:here.floor!==dest.floor?dest.floor:here.edges.length>2?dest.spot.split('·').pop():''
   if(label){
    const tag=document.createElement('span');tag.textContent=label;b.append(tag)
   }
@@ -437,13 +470,7 @@ function arrows(){
    if(b.dataset.side){yaw=edge.at;repaint()}
    else if(edge.office)office()
    else if(here.id===3173&&edge.to===3365)cross()
-   else {
-    // Face the next opening even when the passage bends or changes levels.
-    const forward=edge.back+180
-    const options=dest.edges.filter(e=>e.to!==here.id)
-    options.sort((a,b)=>Math.abs(delta(a.at-forward))-Math.abs(delta(b.at-forward)))
-    reveal(edge.to,edge.to===16612?dest.front:(options[0]?.at??forward))
-   }
+   else moveTo(edge)
    canvas.focus({preventScroll:true})
   }
   edge.el=b;$('roadWays').append(b)
@@ -613,7 +640,7 @@ $('browse').onclick=()=>{
  ;[...points.keys()].forEach((id,i)=>buttons[i].classList.toggle('current',id===here.id))
 }
 $('close').onclick=()=>gallery.close()
-const landings={'#van':11136,'#garden':13449,'#side-door':11236,'#terragroup':13241,'#parking':10948,'#empire':15182,'#road':10499}
+const landings={'#stairs':11427,'#van':11136,'#garden':13449,'#side-door':11236,'#terragroup':13241,'#parking':10948,'#empire':15182,'#road':10499}
 function landing(){
  const id=landings[location.hash]||366
  reveal(id,id===366?82:undefined)
