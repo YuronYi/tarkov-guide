@@ -51,7 +51,7 @@ nav b{font-size:15px;line-height:1.55;color:#98f4de;word-break:keep-all}
 #track button.upper:not(.active){background:#b5acff;box-shadow:0 0 0 1px #b5acff}
 #track button.lower:not(.active){background:#ff98c4;box-shadow:0 0 0 1px #ff98c4}
 #track.small button:not(.active){height:6px;width:6px;border-width:1px}
-#track.small span{font-size:11px;transform:translate(32px,-50%)}
+#track.small span{font-size:11px;}
 .legend{font-size:12px;gap:12px;color:#d9e8ec;flex-wrap:wrap}
 .legend span:before{content:'●';color:#96f5d9;margin-right:4px}
 .legend span:first-child:before{color:#ffc060}
@@ -61,3 +61,4 @@ nav b{font-size:15px;line-height:1.55;color:#98f4de;word-break:keep-all}
 .credit a{display:inline;text-decoration:underline;background:none;padding:0;border:none}
 .way span{display:block;width:max-content;position:absolute;left:50%;transform:translateX(-50%);background:#061519ee;border-radius:6px;color:#dbfff6;font-size:12px;padding:4px 7px}
 .way:not([data-side=""]) span{display:none}
+#world i{position:absolute;height:1px;pointer-events:none;transform-origin:left center;background:#d1f9f1bc}#world span{border:1px solid #a4dbd331;z-index:1}#track button{z-index:2}#track button.active{z-index:3}
